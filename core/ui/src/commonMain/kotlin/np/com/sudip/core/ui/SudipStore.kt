@@ -1,10 +1,15 @@
 package np.com.sudip.core.ui
 
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import np.com.sudip.core.ai.AuditAnomaly
 import np.com.sudip.core.ai.BenfordResult
 import np.com.sudip.core.ai.CashFlowForecast
 import np.com.sudip.core.ai.LocalAiAuditor
 import np.com.sudip.core.ai.ScheduledCashItem
+import np.com.sudip.core.db.BackupArchiveEngine
+import np.com.sudip.core.db.BackupEnvelope
 import np.com.sudip.core.export.EnterpriseStarSchemaBundle
 import np.com.sudip.core.export.ExportAndBiEngine
 import np.com.sudip.core.i18n.BikramSambatCalendar
@@ -64,6 +69,24 @@ data class SectorInfo(
     val alwaysActive: Boolean = false,
 )
 
+@Serializable
+data class CompanyProfile(
+    val companyName: String = "SUDIP Ledger Books",
+    val panVatNo: String = "",
+    val address: String = "Kathmandu, Nepal",
+    val phone: String = "",
+    val signatoryName: String = "Authorized Signatory",
+    val footerNote: String = "Prepared in accordance with NAS / NFRS",
+    val logoBase64: String = "",
+)
+
+@Serializable
+data class SudipBackupPayload(
+    val profile: CompanyProfile,
+    val entries: List<JournalEntry>,
+    val activeSectors: Set<String>,
+)
+
 class SudipStore {
     val accounting = AccountingErpModule()
     val agriTech = AgriTechModule()
@@ -97,8 +120,10 @@ class SudipStore {
     var localeCode: String = "en-US"
     var useDevanagariDigits: Boolean = false
     var groupingStyle: NumberGroupingStyle = NumberGroupingStyle.SOUTH_ASIAN_LAKH_CRORE
+    var companyProfile: CompanyProfile = CompanyProfile()
     var isDemoLoaded: Boolean = false
         private set
+    private val jsonCodec = Json { ignoreUnknownKeys = true; prettyPrint = false }
 
     private fun newLedger(): GeneralLedger = GeneralLedger("NPR").apply {
         registerAccounts(StandardNepalChartOfAccounts.ALL)
@@ -535,6 +560,123 @@ class SudipStore {
 
     fun exportCsvReport(): String = ExportAndBiEngine.exportCsv(starSchema())
     fun exportTallyXmlReport(): String = ExportAndBiEngine.exportTallyXml(ledger.allEntries())
+
+    fun exportEncryptedBackup(passphrase: String): String {
+        require(passphrase.length >= 4) { "Passphrase must be at least 4 characters" }
+        val payload = SudipBackupPayload(
+            profile = companyProfile,
+            entries = ledger.allEntries(),
+            activeSectors = activeSectors,
+        )
+        val raw = jsonCodec.encodeToString(payload)
+        val envelope = BackupArchiveEngine.encryptBackup(raw, passphrase)
+        return jsonCodec.encodeToString(envelope)
+    }
+
+    fun importEncryptedBackup(envelopeJson: String, passphrase: String): Int {
+        val envelope = jsonCodec.decodeFromString(BackupEnvelope.serializer(), envelopeJson)
+        val plain = BackupArchiveEngine.decryptBackup(envelope, passphrase)
+        val payload = jsonCodec.decodeFromString(SudipBackupPayload.serializer(), plain)
+        val restoredLedger = newLedger()
+        payload.entries.forEach { restoredLedger.post(it) }
+        ledger = restoredLedger
+        companyProfile = payload.profile
+        activeSectors = payload.activeSectors + "accounting-erp"
+        return payload.entries.size
+    }
+
+    fun importCsvVouchers(csvText: String): Int {
+        val lines = csvText.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        require(lines.size >= 2) { "CSV must have header and at least 1 row" }
+        val grouped = linkedMapOf<String, MutableList<List<String>>>()
+        for (row in lines.drop(1)) {
+            val cols = row.split(",").map { it.trim() }
+            if (cols.size < 10) continue
+            grouped.getOrPut(cols[0]) { mutableListOf() }.add(cols)
+        }
+        var count = 0
+        for ((entryId, rows) in grouped) {
+            val first = rows.first()
+            val jLines = rows.map { c ->
+                val dr = Money(c[7].toLong(), c.getOrElse(10) { "NPR" })
+                val cr = Money(c[8].toLong(), c.getOrElse(10) { "NPR" })
+                JournalLine(accountId = c[6], debit = dr, credit = cr, narration = "Imported ${first[1]}")
+            }
+            val entry = JournalEntry(
+                id = entryId,
+                voucherNumber = first[1],
+                voucherType = VoucherType.valueOf(first[2]),
+                sectorId = first[3],
+                bsDate = first[4],
+                adDate = first[5],
+                narration = "CSV Import ${first[1]}",
+                lines = jLines,
+            )
+            ledger.post(entry)
+            count++
+        }
+        return count
+    }
+
+    fun buildFormattedReportHtml(): String {
+        val tb = trialBalance()
+        val pnl = profitAndLoss()
+        val bs = balanceSheet()
+        val p = companyProfile
+        val logoHtml = if (p.logoBase64.isNotBlank()) {
+            """<img src="${p.logoBase64}" style="max-height:64px;max-width:140px;object-fit:contain;" />"""
+        } else ""
+        val tbRowsHtml = tb.rows.joinToString("") { r ->
+            """<tr><td>${r.account.code}</td><td>${r.account.nameEn}</td><td class="num">${formatMoney(r.debitTotal)}</td><td class="num">${formatMoney(r.creditTotal)}</td></tr>"""
+        }
+        return """
+            <!DOCTYPE html>
+            <html><head><meta charset="UTF-8"><style>
+              body{font-family:Georgia,serif;color:#1A1C1E;padding:28px;max-width:820px;margin:auto;}
+              .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #8B1E24;padding-bottom:12px;margin-bottom:16px;}
+              h1{margin:0;color:#8B1E24;font-size:22px;} .sub{font-size:12px;color:#444;margin-top:4px;}
+              h2{color:#0F2D52;font-size:15px;border-bottom:1px solid #CCC;padding-bottom:4px;margin-top:20px;}
+              table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+              th,td{border:1px solid #D5D8DC;padding:6px 8px;} th{background:#FAF7F2;color:#0F2D52;}
+              .num{text-align:right;font-variant-numeric:tabular-nums;}
+              .tot{font-weight:bold;background:#F4F6F9;}
+              .sig{margin-top:42px;display:flex;justify-content:space-between;font-size:12px;}
+              .ftr{margin-top:24px;font-size:11px;color:#666;text-align:center;border-top:1px dashed #CCC;padding-top:8px;}
+            </style></head><body>
+              <div class="hdr">
+                <div>
+                  <h1>${p.companyName}</h1>
+                  <div class="sub">${p.address}${if (p.panVatNo.isNotBlank()) " | PAN/VAT: ${p.panVatNo}" else ""}${if (p.phone.isNotBlank()) " | Tel: ${p.phone}" else ""}</div>
+                  <div class="sub">Fiscal Year: 2083/84 BS | Currency: ${ledger.currency}</div>
+                </div>
+                <div>$logoHtml</div>
+              </div>
+              <h2>1. NAS / NFRS Trial Balance</h2>
+              <table>
+                <tr><th>Code</th><th>Account Head</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+                $tbRowsHtml
+                <tr class="tot"><td colspan="2">TOTAL (Balanced: ${tb.isBalanced})</td><td class="num">${formatMoney(tb.totalDebits)}</td><td class="num">${formatMoney(tb.totalCredits)}</td></tr>
+              </table>
+              <h2>2. Trading & Profit/Loss Summary</h2>
+              <table>
+                <tr><td>Total Operating & Other Income</td><td class="num">${formatMoney(pnl.totalIncome)}</td></tr>
+                <tr><td>Total Expenses</td><td class="num">${formatMoney(pnl.totalExpense)}</td></tr>
+                <tr class="tot"><td>Net Profit / (Loss)</td><td class="num">${formatMoney(pnl.netProfit)}</td></tr>
+              </table>
+              <h2>3. Balance Sheet Summary</h2>
+              <table>
+                <tr><td>Total Assets</td><td class="num">${formatMoney(bs.totalAssets)}</td></tr>
+                <tr><td>Total Liabilities + Equity (incl. Net Profit)</td><td class="num">${formatMoney(bs.totalLiabilities + bs.totalEquityIncludingProfit)}</td></tr>
+                <tr class="tot"><td>Accounting Equation Status</td><td class="num">${if (bs.isBalanced) "BALANCED (0 Paisa Drift)" else "UNBALANCED"}</td></tr>
+              </table>
+              <div class="sig">
+                <div>Prepared By: SUDIP Offline Ledger</div>
+                <div>Authorized Signatory: _______________________<br/><b>${p.signatoryName}</b></div>
+              </div>
+              <div class="ftr">${p.footerNote}</div>
+            </body></html>
+        """.trimIndent()
+    }
 
     fun trialBalance(): TrialBalanceReport = ledger.trialBalance()
     fun profitAndLoss(): ProfitAndLossReport = ledger.profitAndLoss()

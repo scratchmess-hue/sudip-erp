@@ -6,59 +6,65 @@
 <title>SUDIP (सुदीप)</title>
 <style>
   :root {
-    --bg: #F4F7FB;
+    --bg: #FAF7F2;
     --card: #FFFFFF;
-    --primary: #0B57D0;
-    --green: #006C4C;
+    --crimson: #8B1E24;
+    --navy: #0F2D52;
+    --gold: #C58B2A;
+    --green: #0B6E4F;
     --red: #B3261E;
-    --amber: #7D5700;
-    --purple: #6750A4;
-    --teal: #006874;
-    --text: #1A1C1E;
-    --muted: #5E6368;
-    --border: #DCE1E8;
+    --amber: #8A5A00;
+    --purple: #5B3E96;
+    --teal: #00666E;
+    --text: #1B1E23;
+    --muted: #5A6069;
+    --border: #DFD8CC;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); padding-bottom: 76px;
+    background: var(--bg); color: var(--text); padding-bottom: 74px;
   }
   .topbar {
-    position: sticky; top: 0; z-index: 20; background: #fff;
-    border-bottom: 1px solid var(--border); padding: 38px 14px 10px 14px;
+    position: sticky; top: 0; z-index: 20; background: var(--crimson); color: #fff;
+    border-bottom: 3px solid var(--gold); padding: 38px 14px 10px 14px;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .brand-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.2; }
-  .brand-sub { font-size: 11px; color: var(--primary); font-weight: 600; margin-top: 2px; }
+  .brand-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #FFE8B6; font-weight: 600; margin-top: 2px; }
   .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
   .btn-pill {
-    border: 1px solid var(--border); background: #fff; color: var(--text);
-    padding: 7px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff;
+    padding: 6px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
-  .btn-pill.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-pill.solid { background: #fff; color: var(--crimson); border-color: #fff; }
+  .btn-pill.dark { border: 1px solid var(--border); background: #fff; color: var(--navy); }
   .container { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
   .card {
-    background: var(--card); border-radius: 14px; padding: 13px;
-    border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    background: var(--card); border-radius: 12px; padding: 13px;
+    border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(15,45,82,0.05);
   }
-  .health-card { background: #E8F0FE; border-color: #C2D7FA; }
-  .health-msg { font-size: 14px; font-weight: 700; color: #0842A0; line-height: 1.35; }
+  .khata-summary {
+    background: linear-gradient(135deg, #0F2D52 0%, #1B4375 100%);
+    color: #fff; border: none;
+  }
+  .health-msg { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.35; }
   .row { display: flex; gap: 8px; align-items: center; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .tile {
-    min-height: 64px; border: none; border-radius: 14px; color: #fff;
+    min-height: 64px; border: none; border-radius: 12px; color: #fff;
     font-size: 14px; font-weight: 700; padding: 11px; text-align: left;
     display: flex; flex-direction: column; justify-content: center; gap: 3px;
   }
-  .tile-sub { font-size: 11px; opacity: 0.9; font-weight: 500; }
+  .tile-sub { font-size: 11px; opacity: 0.92; font-weight: 500; }
   .btn-action {
-    min-height: 40px; border: none; border-radius: 10px; padding: 9px 12px;
+    min-height: 40px; border: none; border-radius: 8px; padding: 9px 12px;
     font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary { background: var(--crimson); color: #fff; }
+  .btn-navy { background: var(--navy); color: #fff; }
   .btn-green { background: var(--green); color: #fff; }
-  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
   .banner {
     background: #E6F4EA; border: 1px solid #A8DAB5; color: #0D652D;
     padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
@@ -66,7 +72,7 @@
   .banner.err { background: #FCE8E6; border-color: #F6AEA9; color: #A50E0E; }
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: #fff;
-    border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center;
+    border-top: 2px solid var(--border); display: flex; justify-content: space-around; align-items: center;
     z-index: 20;
   }
   .nav-item {
@@ -74,13 +80,13 @@
     font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
     padding: 6px 8px;
   }
-  .nav-item.active { color: var(--primary); font-weight: 800; }
+  .nav-item.active { color: var(--crimson); font-weight: 800; }
   .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
   .subtab {
     border: 1px solid var(--border); background: #fff; color: var(--muted);
     padding: 6px 10px; border-radius: 16px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
-  .subtab.active { background: #E8F0FE; color: var(--primary); border-color: var(--primary); }
+  .subtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .sector-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
@@ -94,29 +100,30 @@
   .kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 1px dashed var(--border); gap: 8px; }
   .kv:last-child { border-bottom: none; }
   input, select, textarea {
-    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #C4C7C5;
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #C8C1B4;
     font-size: 13px; margin-top: 3px; background: #fff;
   }
   label { font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-top: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
-  th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 700; }
+  th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+  th { color: var(--navy); font-weight: 700; background: #FAF7F2; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   pre {
-    background: #F1F3F4; padding: 8px; border-radius: 8px; font-size: 10px;
+    background: #F4F2ED; padding: 8px; border-radius: 8px; font-size: 10px;
     overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin: 6px 0 0 0;
   }
+  .chart-title { font-weight: 800; font-size: 13px; color: var(--navy); margin-bottom: 6px; }
 </style>
 </head>
 <body>
   <div class="topbar">
     <div style="min-width:0;">
-      <div class="brand-title" id="appTitle">SUDIP (सुदीप)</div>
-      <div class="brand-sub" id="modeSubtitle">BS 2083/84 | Simple Mode</div>
+      <div class="brand-title" id="appTitle">SUDIP Khata (सुदीप खाता)</div>
+      <div class="brand-sub" id="modeSubtitle">आ.व. २०८३/८४ BS | Simple Mode</div>
     </div>
     <div class="top-actions">
       <button class="btn-pill" id="langBtn" onclick="cycleLang()">en-US</button>
-      <button class="btn-pill primary" id="lensBtn" onclick="toggleLens()">Pro Mode</button>
+      <button class="btn-pill solid" id="lensBtn" onclick="toggleLens()">Pro Ledger</button>
     </div>
   </div>
 
@@ -126,7 +133,7 @@
 <script>
 let state = null;
 let currentTab = 0;
-let calcSubTab = 0; // 0: VAT/Forex, 1: Payroll, 2: Depreciation, 3: EMI, 4: Customs
+let calcSubTab = 0;
 let wizardMode = null;
 let bannerMsg = "";
 let bannerErr = false;
@@ -137,13 +144,17 @@ let voucherLines = [
 ];
 let lastCalcResultHtml = "";
 let exportPreviewText = "";
+let pendingLogoBase64 = "__KEEP__";
 
 function refresh() {
   state = JSON.parse(SudipBridge.getStateJson());
-  document.getElementById("appTitle").innerText = state.appTitle;
-  document.getElementById("modeSubtitle").innerText = "BS 2083/84 | " + state.modeLabel + " | " + state.entriesCount + " Vouchers";
+  document.getElementById("appTitle").innerText = state.profile.companyName || state.appTitle;
+  document.getElementById("modeSubtitle").innerText = "आ.व. २०८३/८४ BS | " + state.modeLabel + " | " + state.entriesCount + " Vouchers";
   document.getElementById("langBtn").innerText = state.localeCode;
-  document.getElementById("lensBtn").innerText = state.isSimple ? "Pro Mode" : "Simple Mode";
+  document.getElementById("lensBtn").innerText = state.isSimple ? "Pro Ledger" : "Simple";
+  if (state.tamperDetected) {
+    setBanner("SECURITY ALERT: " + state.tamperDetail, true);
+  }
   renderNav();
   renderBody();
 }
@@ -151,11 +162,11 @@ function refresh() {
 function setBanner(msg, isErr = false) { bannerMsg = msg; bannerErr = isErr; }
 function cycleLang() { SudipBridge.cycleLocale(); refresh(); }
 function toggleLens() { SudipBridge.toggleLens(); currentTab = 0; wizardMode = null; refresh(); }
-function loadDemo() { setBanner(SudipBridge.loadDemoNineSectors()); refresh(); }
-function resetDemo() { setBanner(SudipBridge.resetDemo()); refresh(); }
+function clearLedger() { setBanner(SudipBridge.clearLedger()); refresh(); }
 function toggleSector(id) { SudipBridge.toggleSector(id); refresh(); }
 function openWizard(type) { wizardMode = type; renderBody(); }
 function verifyIntegrity() { setBanner(SudipBridge.verifyIntegrity()); refresh(); }
+function testTamper() { setBanner(SudipBridge.simulateTamperTest(), true); refresh(); }
 
 function submitWizard() {
   const amt = document.getElementById("wizAmt").value;
@@ -190,7 +201,7 @@ function updateVoucherBalanceIndicator() {
   const el = document.getElementById("vBalInd");
   if (el) {
     const ok = Math.abs(dr - cr) < 0.001 && dr > 0;
-    el.innerHTML = `Dr: ${dr.toFixed(2)} | Cr: ${cr.toFixed(2)} — <b style="color:${ok ? '#006C4C' : '#B3261E'}">${ok ? 'BALANCED' : 'UNBALANCED'}</b>`;
+    el.innerHTML = `Dr: ${dr.toFixed(2)} | Cr: ${cr.toFixed(2)} — <b style="color:${ok ? '#0B6E4F' : '#B3261E'}">${ok ? 'BALANCED' : 'UNBALANCED'}</b>`;
   }
 }
 
@@ -221,8 +232,8 @@ function runVatCalc(postToLedger) {
   ));
   if (!res.ok) { setBanner(res.message, true); refresh(); return; }
   lastCalcResultHtml = `
-    <div class="card" style="background:#F8FAFC;">
-      <div style="font-weight:800;margin-bottom:4px;">VAT & CBMS Result ${res.posted ? '(POSTED TO GL)' : '(PREVIEW)'}</div>
+    <div class="card" style="background:#FAF7F2;">
+      <div class="chart-title">VAT & CBMS Result ${res.posted ? '(POSTED TO LEDGER)' : '(PREVIEW)'}</div>
       <div class="kv"><span>Taxable Amount</span><b>${res.taxable}</b></div>
       <div class="kv"><span>Gross VAT</span><b>${res.grossVat}</b></div>
       <div class="kv"><span>10% Digital QR Discount</span><b style="color:var(--green)">-${res.discount}</b></div>
@@ -231,7 +242,7 @@ function runVatCalc(postToLedger) {
       <label>IRD CBMS E-Billing JSON</label>
       <pre>${res.cbmsJson}</pre>
     </div>`;
-  if (postToLedger) setBanner("Posted Tax Invoice " + document.getElementById("invNo").value + " (" + res.total + ") to GL");
+  if (postToLedger) setBanner("Posted Tax Invoice " + document.getElementById("invNo").value + " (" + res.total + ")");
   refresh();
 }
 
@@ -251,8 +262,8 @@ function runPayrollCalc(postToLedger) {
   ));
   if (!res.ok) { setBanner(res.message, true); refresh(); return; }
   lastCalcResultHtml = `
-    <div class="card" style="background:#F8FAFC;">
-      <div style="font-weight:800;margin-bottom:4px;">FY 2083/84 Payroll & SSF Result ${res.posted ? '(POSTED TO GL)' : '(PREVIEW)'}</div>
+    <div class="card" style="background:#FAF7F2;">
+      <div class="chart-title">FY 2083/84 Payroll & SSF Result ${res.posted ? '(POSTED TO LEDGER)' : '(PREVIEW)'}</div>
       <div class="kv"><span>Annual Gross</span><b>${res.annualGross}</b></div>
       <div class="kv"><span>SSF 31% (11% Emp / 20% Er)</span><b>${res.ssfTotal} (${res.ssfEmp} / ${res.ssfEr})</b></div>
       <div class="kv"><span>Taxable Income</span><b>${res.taxable}</b></div>
@@ -262,7 +273,7 @@ function runPayrollCalc(postToLedger) {
       <div class="kv"><span>Net Annual Tax</span><b>${res.netAnnualTax}</b></div>
       <div class="kv"><span>Monthly TDS | Monthly Take-Home</span><b>${res.monthlyTds} | ${res.monthlyTakeHome}</b></div>
     </div>`;
-  if (postToLedger) setBanner("Posted Payroll " + document.getElementById("payNo").value + " to GL");
+  if (postToLedger) setBanner("Posted Payroll " + document.getElementById("payNo").value);
   refresh();
 }
 
@@ -277,12 +288,12 @@ function runDepCalc() {
   ));
   if (!res.ok) { setBanner(res.message, true); refresh(); return; }
   lastCalcResultHtml = `
-    <div class="card" style="background:#F8FAFC;">
-      <div style="font-weight:800;margin-bottom:4px;">Nepal Pool Depreciation Result</div>
+    <div class="card" style="background:#FAF7F2;">
+      <div class="chart-title">Nepal Pool Depreciation Result</div>
       <div class="kv"><span>Absorbed Additions (3/3, 2/3, 1/3)</span><b>${res.absorbed}</b></div>
       <div class="kv"><span>Unabsorbed Carried Forward</span><b>${res.unabsorbed}</b></div>
       <div class="kv"><span>Depreciation Base</span><b>${res.base}</b></div>
-      <div class="kv"><span>Depreciation Expense</span><b style="color:var(--primary)">${res.expense}</b></div>
+      <div class="kv"><span>Depreciation Expense</span><b style="color:var(--crimson)">${res.expense}</b></div>
       <div class="kv"><span>Closing WDV (Next Year)</span><b>${res.closingCarried}</b></div>
     </div>`;
   renderBody();
@@ -297,9 +308,9 @@ function runEmiCalc() {
   if (!res.ok) { setBanner(res.message, true); refresh(); return; }
   let rowsHtml = res.rows.map(r => `<tr><td>${r.p}</td><td class="num">${r.emi}</td><td class="num">${r.prin}</td><td class="num">${r.int}</td><td class="num">${r.bal}</td></tr>`).join("");
   lastCalcResultHtml = `
-    <div class="card" style="background:#F8FAFC;">
-      <div style="font-weight:800;margin-bottom:4px;">Reducing-Balance Loan EMI</div>
-      <div class="kv"><span>Monthly EMI</span><b style="color:var(--primary)">${res.emi}</b></div>
+    <div class="card" style="background:#FAF7F2;">
+      <div class="chart-title">Reducing-Balance Loan EMI</div>
+      <div class="kv"><span>Monthly EMI</span><b style="color:var(--crimson)">${res.emi}</b></div>
       <div class="kv"><span>Total Interest</span><b>${res.totalInterest}</b></div>
       <div class="kv"><span>Total Payable</span><b>${res.totalPayable}</b></div>
       <table><tr><th>Mo</th><th class="num">EMI</th><th class="num">Principal</th><th class="num">Interest</th><th class="num">Balance</th></tr>${rowsHtml}</table>
@@ -321,23 +332,133 @@ function runCustomsCalc(postToLedger) {
   ));
   if (!res.ok) { setBanner(res.message, true); refresh(); return; }
   lastCalcResultHtml = `
-    <div class="card" style="background:#F8FAFC;">
-      <div style="font-weight:800;margin-bottom:4px;">Border Customs Landed Cost ${res.posted ? '(POSTED TO GL)' : ''}</div>
+    <div class="card" style="background:#FAF7F2;">
+      <div class="chart-title">Border Customs Landed Cost ${res.posted ? '(POSTED TO LEDGER)' : ''}</div>
       <div class="kv"><span>Customs Duty</span><b>${res.customsDuty}</b></div>
       <div class="kv"><span>Excise Duty</span><b>${res.excise}</b></div>
       <div class="kv"><span>Total Landed Cost (Excl. VAT)</span><b>${res.landedExclVat}</b></div>
       <div class="kv"><span>Import VAT 13% (ITC)</span><b>${res.vat13}</b></div>
-      <div class="kv"><span>Exact Per-Unit Cost</span><b style="color:var(--primary)">${res.perUnit}</b></div>
+      <div class="kv"><span>Exact Per-Unit Cost</span><b style="color:var(--crimson)">${res.perUnit}</b></div>
     </div>`;
-  if (postToLedger) setBanner("Posted Customs Import " + document.getElementById("cusDecl").value + " to GL");
+  if (postToLedger) setBanner("Posted Customs Import " + document.getElementById("cusDecl").value);
   refresh();
+}
+
+function saveBranding() {
+  const msg = SudipBridge.updateCompanyProfile(
+    document.getElementById("profName").value,
+    document.getElementById("profPan").value,
+    document.getElementById("profAddr").value,
+    document.getElementById("profPhone").value,
+    document.getElementById("profSig").value,
+    document.getElementById("profFooter").value,
+    pendingLogoBase64
+  );
+  pendingLogoBase64 = "__KEEP__";
+  setBanner(msg);
+  refresh();
+}
+
+function onLogoFilePicked(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    pendingLogoBase64 = reader.result;
+    setBanner("Custom logo selected — tap Save Firm Branding to apply.");
+    renderBody();
+  };
+  reader.readAsDataURL(file);
+}
+
+function exportBackup() {
+  const pass = document.getElementById("bkpPass").value || "Sudip2083";
+  const res = JSON.parse(SudipBridge.exportEncryptedBackup(pass));
+  setBanner(res.message, !res.ok);
+  if (res.ok) exportPreviewText = res.payload;
+  renderBody();
+}
+
+function importBackup() {
+  const pass = document.getElementById("bkpPass").value || "Sudip2083";
+  const payload = document.getElementById("importBox").value.trim();
+  const res = JSON.parse(SudipBridge.importEncryptedBackup(payload, pass));
+  setBanner(res.message, !res.ok);
+  refresh();
+}
+
+function importCsv() {
+  const csv = document.getElementById("importBox").value.trim();
+  const res = JSON.parse(SudipBridge.importCsvVouchers(csv));
+  setBanner(res.message, !res.ok);
+  refresh();
+}
+
+function onImportFilePicked(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById("importBox").value = reader.result;
+    setBanner("Loaded file " + file.name + " into Import box");
+  };
+  reader.readAsText(file);
+}
+
+function renderBarChartSvg(items, maxVal) {
+  const m = Math.max(maxVal, 1);
+  const w = 320, barH = 22, gap = 10, padL = 95, padR = 12;
+  const h = items.length * (barH + gap) + 8;
+  let bars = items.map((it, i) => {
+    const y = i * (barH + gap) + 4;
+    const bw = Math.max(4, Math.round(((Math.abs(it.val)) / m) * (w - padL - padR)));
+    return `
+      <text x="2" y="${y + 15}" font-size="11" font-weight="600" fill="#1B1E23">${it.label}</text>
+      <rect x="${padL}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${it.color}" />
+      <text x="${padL + bw + 5}" y="${y + 15}" font-size="10" font-weight="700" fill="#0F2D52">${it.text}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${w + 75} ${h}" style="width:100%;height:auto;display:block;">${bars}</svg>`;
+}
+
+function renderVisualizationsCard() {
+  const maxPnl = Math.max(Math.abs(state.incomePaisa), Math.abs(state.expensePaisa), Math.abs(state.profitPaisa), 1);
+  const pnlSvg = renderBarChartSvg([
+    { label: "Income", val: state.incomePaisa, text: state.incomeFormatted, color: "#0B6E4F" },
+    { label: "Expense", val: state.expensePaisa, text: state.expenseFormatted, color: "#B3261E" },
+    { label: "Net Profit", val: state.profitPaisa, text: state.profitFormatted, color: "#0F2D52" },
+  ], maxPnl);
+
+  const maxBs = Math.max(Math.abs(state.assetsPaisa), Math.abs(state.liabilitiesPaisa), Math.abs(state.equityPaisa), 1);
+  const bsSvg = renderBarChartSvg([
+    { label: "Assets", val: state.assetsPaisa, text: state.assetsFormatted, color: "#8B1E24" },
+    { label: "Liabilities", val: state.liabilitiesPaisa, text: state.liabilitiesFormatted, color: "#8A5A00" },
+    { label: "Equity+P&L", val: state.equityPaisa, text: state.profitFormatted, color: "#0B6E4F" },
+  ], maxBs);
+
+  const maxCf = Math.max(Math.abs(state.forecast30dPaisa), Math.abs(state.forecast60dPaisa), Math.abs(state.forecast90dPaisa), 1);
+  const cfSvg = renderBarChartSvg([
+    { label: "30-Day Cash", val: state.forecast30dPaisa, text: state.forecast30d, color: "#0F2D52" },
+    { label: "60-Day Cash", val: state.forecast60dPaisa, text: state.forecast60d, color: "#1B4375" },
+    { label: "90-Day Cash", val: state.forecast90dPaisa, text: state.forecast90d, color: "#0B6E4F" },
+  ], maxCf);
+
+  return `
+    <div class="card">
+      <div class="chart-title">Inbuilt Financial Visualizations (100% Offline)</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Income vs Expense vs Profit</div>
+      ${pnlSvg}
+      <div style="font-size:11px;color:var(--muted);margin:8px 0 4px;">Balance Sheet Structure</div>
+      ${bsSvg}
+      <div style="font-size:11px;color:var(--muted);margin:8px 0 4px;">30 / 60 / 90-Day Cash Projection</div>
+      ${cfSvg}
+    </div>`;
 }
 
 function renderNav() {
   const nav = document.getElementById("bottomNav");
   const tabs = state.isSimple
-    ? ["Home", "9 Sectors", "Health"]
-    : ["Voucher Entry", "Calculators", "Reports", "9 Sectors", "AI & Export"];
+    ? ["Home", "9 Sectors", "Health & Charts"]
+    : ["Voucher Entry", "Calculators", "Reports & Charts", "9 Sectors", "Audit & Export"];
   nav.innerHTML = tabs.map((t, i) =>
     `<button class="nav-item ${currentTab === i ? 'active' : ''}" onclick="currentTab=${i};wizardMode=null;renderNav();renderBody();">${t}</button>`
   ).join("");
@@ -354,7 +475,7 @@ function renderBody() {
     const isOut = wizardMode === "OUT";
     html += `
       <div class="card">
-        <div style="font-size:16px;font-weight:800;margin-bottom:6px;">${isOut ? state.labels.moneyOut : state.labels.moneyIn}</div>
+        <div class="chart-title">${isOut ? state.labels.moneyOut : state.labels.moneyIn}</div>
         <label>Amount (NPR)</label>
         <input id="wizAmt" type="number" value="1500" />
         <label>Description</label>
@@ -375,53 +496,51 @@ function renderBody() {
   if (state.isSimple) {
     if (currentTab === 0) {
       html += `
-        <div class="card health-card">
+        <div class="card khata-summary">
           <div class="health-msg">${state.healthSentence}</div>
-          <div class="row" style="margin-top:10px;">
-            <button class="btn-action btn-primary" onclick="loadDemo()">${state.labels.tryDemo}</button>
-            ${state.entriesCount > 0 ? `<button class="btn-action btn-outline" onclick="resetDemo()">Clear</button>` : ``}
-          </div>
+          <div style="font-size:11px;opacity:0.85;margin-top:4px;">Assets: ${state.assetsFormatted} | Vouchers: ${state.entriesCount} | Tamper-Proof SHA-256</div>
         </div>
         <div class="grid-2">
           <button class="tile" style="background:var(--green)" onclick="openWizard('IN')"><div>${state.labels.moneyIn}</div><div class="tile-sub">+ Cash / QR</div></button>
           <button class="tile" style="background:var(--red)" onclick="openWizard('OUT')"><div>${state.labels.moneyOut}</div><div class="tile-sub">- Expense / Bill</div></button>
-          <button class="tile" style="background:var(--primary)" onclick="openWizard('IN')"><div>${state.labels.makeBill}</div><div class="tile-sub">VAT 13% / 5%</div></button>
+          <button class="tile" style="background:var(--navy)" onclick="openWizard('IN')"><div>${state.labels.makeBill}</div><div class="tile-sub">VAT 13% / 5%</div></button>
           <button class="tile" style="background:var(--amber)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.whoOwesMe}</div><div class="tile-sub">AR Aging</div></button>
           <button class="tile" style="background:var(--purple)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.whoIOwe}</div><div class="tile-sub">AP Payable</div></button>
           <button class="tile" style="background:var(--teal)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStock}</div><div class="tile-sub">FIFO / FEFO</div></button>
-          <button class="tile" style="background:#3F51B5" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStaff}</div><div class="tile-sub">SSF 31% Payroll</div></button>
-          <button class="tile" style="background:#2E7D32" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.businessHealth}</div><div class="tile-sub">Traffic Light</div></button>
+          <button class="tile" style="background:#3F51B5" onclick="toggleLens()"><div>${state.labels.myStaff}</div><div class="tile-sub">SSF 31% Payroll</div></button>
+          <button class="tile" style="background:var(--crimson)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.businessHealth}</div><div class="tile-sub">Charts & Health</div></button>
         </div>`;
     } else if (currentTab === 1) {
-      html += `<div class="card"><div style="font-weight:800;margin-bottom:6px;">9 Unified Sector Workspaces</div>`;
+      html += `<div class="card"><div class="chart-title">9 Unified Sector Workspaces</div>`;
       state.sectors.forEach(s => {
         html += `<div class="sector-row" onclick="toggleSector('${s.id}')"><span>${s.title}</span><span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span></div>`;
       });
       html += `</div>`;
     } else {
+      html += renderVisualizationsCard();
       html += `
         <div class="card">
-          <div style="font-weight:800;margin-bottom:6px;">Business Health (0 Paisa Drift)</div>
+          <div class="chart-title">Business Health (0 Paisa Drift)</div>
           <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
           <div class="kv"><span>Liabilities + Equity</span><b>${state.liabEqFormatted}</b></div>
           <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
           <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
-          <div class="kv"><span>Balance Sheet Invariant</span><b style="color:var(--green)">${state.isBalanced ? 'GREEN (BALANCED)' : 'CHECK'}</b></div>
+          <div class="kv"><span>Balance Sheet Invariant</span><b style="color:var(--green)">${state.isBalanced ? 'BALANCED (0 Paisa Drift)' : 'CHECK'}</b></div>
         </div>`;
     }
     el.innerHTML = html;
     return;
   }
 
-  // PRO / AUDITOR MODE (Full Accountant Workbench)
+  // PRO LEDGER MODE
   if (currentTab === 0) {
     const accOpts = (idSelected) => state.accounts.map(a => `<option value="${a.id}" ${a.id === idSelected ? 'selected' : ''}>${a.code} - ${a.name}</option>`).join("");
     const secOpts = state.sectors.map(s => `<option value="${s.id}">${s.id}</option>`).join("");
     const linesHtml = voucherLines.map((l, idx) => `
       <div style="border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:6px;">
         <div class="row" style="justify-content:space-between;">
-          <b style="font-size:11px;">Line ${idx + 1}</b>
-          ${voucherLines.length > 2 ? `<button class="btn-pill" onclick="removeVoucherLine(${idx})">Remove</button>` : ''}
+          <b style="font-size:11px;color:var(--navy);">Line ${idx + 1}</b>
+          ${voucherLines.length > 2 ? `<button class="btn-pill dark" onclick="removeVoucherLine(${idx})">Remove</button>` : ''}
         </div>
         <select onchange="updateVoucherLine(${idx},'accountId',this.value)">${accOpts(l.accountId)}</select>
         <div class="grid-2">
@@ -433,8 +552,8 @@ function renderBody() {
     html += `
       <div class="card">
         <div class="row" style="justify-content:space-between;">
-          <div style="font-weight:800;font-size:14px;">Double-Entry Voucher Entry</div>
-          <button class="btn-pill" onclick="loadDemo()">Load 9-Sector Sample</button>
+          <div class="chart-title" style="margin:0;">Double-Entry Voucher Entry</div>
+          ${state.entriesCount > 0 ? `<button class="btn-pill dark" onclick="clearLedger()">Clear Ledger</button>` : ''}
         </div>
         <div class="grid-2">
           <div><label>Voucher Type</label><select id="vType"><option>JOURNAL</option><option>SALES</option><option>PURCHASE</option><option>RECEIPT</option><option>PAYMENT</option><option>CONTRA</option><option>CREDIT_NOTE</option><option>DEBIT_NOTE</option></select></div>
@@ -454,8 +573,8 @@ function renderBody() {
         </div>
       </div>
       <div class="card">
-        <div style="font-weight:800;margin-bottom:6px;">General Ledger Register (${state.entriesCount})</div>
-        ${state.recentVouchers.length === 0 ? '<div style="font-size:12px;color:var(--muted);">No vouchers yet. Post a voucher above or use Calculators.</div>' : ''}
+        <div class="chart-title">General Ledger Register (${state.entriesCount})</div>
+        ${state.recentVouchers.length === 0 ? '<div style="font-size:12px;color:var(--muted);">No vouchers posted yet. Enter a voucher above or use Calculators.</div>' : ''}
         ${state.recentVouchers.map(v => `<div class="kv"><span><b>${v.no}</b> [${v.type} • ${v.sector}]<br><small style="color:var(--muted)">${v.bsDate} | ${v.narration}</small></span><b>${v.amount}</b></div>`).join("")}
       </div>`;
   } else if (currentTab === 1) {
@@ -464,7 +583,7 @@ function renderBody() {
 
     if (calcSubTab === 0) {
       html += `<div class="card">
-        <div style="font-weight:800;">Nepal VAT (13%/5%/0%) + 10% QR Discount + NRB Forex</div>
+        <div class="chart-title">Nepal VAT (13%/5%/0%) + 10% QR Discount + NRB Forex</div>
         <div class="grid-2">
           <div><label>Invoice No</label><input id="invNo" value="SI-${state.entriesCount + 101}" /></div>
           <div><label>BS Date</label><input id="invDate" value="2083-04-15" /></div>
@@ -492,7 +611,7 @@ function renderBody() {
       </div>`;
     } else if (calcSubTab === 1) {
       html += `<div class="card">
-        <div style="font-weight:800;">FY 2083/84 Unified Salary Tax & SSF 31%</div>
+        <div class="chart-title">FY 2083/84 Unified Salary Tax & SSF 31%</div>
         <div class="grid-2">
           <div><label>Voucher No</label><input id="payNo" value="PAY-${state.entriesCount + 1}" /></div>
           <div><label>Employee ID</label><input id="payEmp" value="EMP-01" /></div>
@@ -520,7 +639,7 @@ function renderBody() {
       </div>`;
     } else if (calcSubTab === 2) {
       html += `<div class="card">
-        <div style="font-weight:800;">Nepal Income Tax Act Pool A–E Depreciation</div>
+        <div class="chart-title">Nepal Income Tax Act Pool A–E Depreciation</div>
         <div class="grid-2">
           <div><label>Tax Pool</label><select id="depPool"><option value="POOL_A">Pool A (5% Building)</option><option value="POOL_B" selected>Pool B (25% Office/IT)</option><option value="POOL_C">Pool C (20% Vehicles)</option><option value="POOL_D">Pool D (15% Machinery)</option><option value="POOL_E">Pool E (SLM Intangibles)</option></select></div>
           <div><label>Opening WDV (NPR)</label><input id="depOpen" type="number" value="400000" /></div>
@@ -537,7 +656,7 @@ function renderBody() {
       </div>`;
     } else if (calcSubTab === 3) {
       html += `<div class="card">
-        <div style="font-weight:800;">Reducing-Balance Loan EMI & Schedule</div>
+        <div class="chart-title">Reducing-Balance Loan EMI & Schedule</div>
         <label>Loan Principal (NPR)</label><input id="emiPrin" type="number" value="1000000" />
         <div class="grid-2">
           <div><label>Annual Interest Rate (%)</label><input id="emiRate" type="number" step="0.01" value="12" /></div>
@@ -547,7 +666,7 @@ function renderBody() {
       </div>`;
     } else {
       html += `<div class="card">
-        <div style="font-weight:800;">Border Customs Landed Cost Calculator</div>
+        <div class="chart-title">Border Customs Landed Cost Calculator</div>
         <div class="grid-2">
           <div><label>Declaration No</label><input id="cusDecl" value="CUS-${state.entriesCount + 1}" /></div>
           <div><label>BS Date</label><input id="cusDate" value="2083-04-15" /></div>
@@ -572,10 +691,11 @@ function renderBody() {
     }
     html += lastCalcResultHtml;
   } else if (currentTab === 2) {
+    html += renderVisualizationsCard();
     const tbRowsHtml = state.tbRows.map(r => `<tr><td>${r.code} ${r.name}</td><td class="num">${r.dr}</td><td class="num">${r.cr}</td></tr>`).join("");
     html += `
       <div class="card">
-        <div style="font-weight:800;margin-bottom:4px;">NAS / NFRS Trial Balance</div>
+        <div class="chart-title">NAS / NFRS Trial Balance</div>
         <table>
           <tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
           ${tbRowsHtml || '<tr><td colspan="3" style="color:var(--muted);">No ledger entries posted yet.</td></tr>'}
@@ -583,34 +703,77 @@ function renderBody() {
         </table>
       </div>
       <div class="card">
-        <div style="font-weight:800;margin-bottom:4px;">P&L & Balance Sheet Summary</div>
+        <div class="chart-title">P&L & Balance Sheet Summary</div>
         <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
         <div class="kv"><span>Total Expense</span><b>${state.expenseFormatted}</b></div>
-        <div class="kv"><span>Net Profit</span><b style="color:var(--primary)">${state.profitFormatted}</b></div>
+        <div class="kv"><span>Net Profit</span><b style="color:var(--crimson)">${state.profitFormatted}</b></div>
         <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
         <div class="kv"><span>Liabilities + Equity (incl. Profit)</span><b>${state.liabEqFormatted}</b></div>
         <div class="kv"><span>Double-Entry & BS Invariant</span><b style="color:var(--green)">${state.isTbBalanced && state.isBalanced ? '0 PAISA DRIFT (BALANCED)' : 'CHECK'}</b></div>
       </div>`;
   } else if (currentTab === 3) {
-    html += `<div class="card"><div style="font-weight:800;margin-bottom:6px;">9 Unified Sectors</div>`;
+    html += `<div class="card"><div class="chart-title">9 Unified Sectors</div>`;
     state.sectors.forEach(s => {
       html += `<div class="sector-row" onclick="toggleSector('${s.id}')"><span>${s.title}</span><span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span></div>`;
     });
     html += `</div>`;
   } else {
+    const p = state.profile;
     html += `
       <div class="card">
-        <div style="font-weight:800;margin-bottom:6px;">Offline Local AI Auditor & BI Star Schema</div>
+        <div class="chart-title">Optional Firm Branding & Custom Logo (For Exported Reports)</div>
+        <div class="grid-2">
+          <div><label>Firm / Company Name</label><input id="profName" value="${p.companyName}" /></div>
+          <div><label>PAN / VAT No</label><input id="profPan" value="${p.panVatNo}" placeholder="e.g. 301234567" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Address</label><input id="profAddr" value="${p.address}" /></div>
+          <div><label>Phone</label><input id="profPhone" value="${p.phone}" placeholder="01-4400000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Authorized Signatory / CA</label><input id="profSig" value="${p.signatoryName}" /></div>
+          <div><label>Report Footer Note</label><input id="profFooter" value="${p.footerNote}" /></div>
+        </div>
+        <label>Custom Logo Image (Optional)</label>
+        <input type="file" accept="image/*" onchange="onLogoFilePicked(this)" />
+        <button class="btn-action btn-navy" style="width:100%;margin-top:8px;" onclick="saveBranding()">Save Firm Branding</button>
+      </div>
+
+      <div class="card">
+        <div class="chart-title">Formatted Report Exports (100% Offline)</div>
+        <div class="row">
+          <button class="btn-action btn-primary" style="flex:1" onclick="setBanner(SudipBridge.exportFormattedA4Pdf());refresh()">Export A4 PDF</button>
+          <button class="btn-action btn-outline" style="flex:1" onclick="setBanner(SudipBridge.exportFormattedHtmlReport());refresh()">Export HTML Report</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportCsvPreview();renderBody()">Preview GL CSV</button>
+          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportTallyPreview();renderBody()">Preview Tally XML</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-title">Offline Encrypted Backup & Import (.sudipbackup / CSV)</div>
+        <label>Encryption Passphrase</label>
+        <input id="bkpPass" type="password" value="Sudip2083" />
+        <div class="row" style="margin-top:8px;">
+          <button class="btn-action btn-green" style="flex:1" onclick="exportBackup()">Export .sudipbackup</button>
+          <button class="btn-action btn-outline" style="flex:1" onclick="importBackup()">Restore .sudipbackup</button>
+        </div>
+        <label>Import File (.sudipbackup or .csv) or Paste Below</label>
+        <input type="file" accept=".sudipbackup,.csv,.json,.txt" onchange="onImportFilePicked(this)" />
+        <textarea id="importBox" rows="3" placeholder="Paste encrypted .sudipbackup JSON or GL CSV rows here..."></textarea>
+        <button class="btn-action btn-navy" style="width:100%;margin-top:6px;" onclick="importCsv()">Import CSV Vouchers to Ledger</button>
+      </div>
+
+      <div class="card">
+        <div class="chart-title">Deterministic Anomaly & Integrity Auditor</div>
         <div class="kv"><span>Benford's Law Chi-Squared</span><b>${state.benfordChiSq}</b></div>
         <div class="kv"><span>Duplicate Voucher Alerts</span><b>${state.dupCount}</b></div>
         <div class="kv"><span>30 / 60 / 90-Day Cash Forecast</span><b>${state.forecast30d}</b></div>
-        <div class="kv"><span>BI Star Schema Fact Rows</span><b>${state.starRows} (0 paisa drift)</b></div>
+        <div class="kv"><span>Star Schema Fact Rows</span><b>${state.starRows} (0 paisa drift)</b></div>
         <div class="row" style="margin-top:10px;">
           <button class="btn-action btn-primary" style="flex:1" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button>
-        </div>
-        <div class="row" style="margin-top:8px;">
-          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportCsvPreview();renderBody()">Export GL CSV</button>
-          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportTallyPreview();renderBody()">Export Tally XML</button>
+          <button class="btn-action btn-outline" onclick="testTamper()">Test Tamper</button>
         </div>
         ${exportPreviewText ? `<pre>${exportPreviewText.replace(/</g, '&lt;')}</pre>` : ''}
       </div>`;

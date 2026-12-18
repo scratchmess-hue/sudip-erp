@@ -81,7 +81,7 @@ fun SudipApp(
             val navItems = if (lensMode == AppLensMode.SIMPLE_GUIDED) {
                 listOf("Home", "Sectors", "Health")
             } else {
-                listOf("Workspace", "Ledger & Reports", "9 Sectors", "AI & BI Audit")
+                listOf("Workspace", "Ledger & Reports", "9 Sectors", "Audit & Export")
             }
 
             Scaffold(
@@ -272,14 +272,9 @@ private fun SimpleGuidedWorkspace(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = onLoadDemo) {
-                                Text(store.t("demo.try"))
-                            }
-                            if (store.isDemoLoaded) {
-                                OutlinedButton(onClick = onResetDemo) {
-                                    Text("Reset")
-                                }
+                        if (store.ledger.allEntries().isNotEmpty()) {
+                            OutlinedButton(onClick = onResetDemo) {
+                                Text("Clear Ledger")
                             }
                         }
                     }
@@ -411,7 +406,6 @@ private fun ProAuditorWorkspace(
             0 -> {
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = onLoadDemo) { Text(store.t("demo.try")) }
                         OutlinedButton(onClick = {
                             onStatus("Ledger Integrity Verified: Balanced=${tb.isBalanced}, BS=${bs.isBalanced}, StarFacts=${star.factGlEntries.size}")
                         }) { Text(store.t("audit.verify")) }
@@ -480,7 +474,7 @@ private fun ProAuditorWorkspace(
                 item {
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("100% Offline Local AI Auditor & BI Star Schema", fontWeight = FontWeight.Bold)
+                            Text("Deterministic Anomaly & Integrity Auditor", fontWeight = FontWeight.Bold)
                             Text("Duplicate Voucher Alerts: ${dups.size}")
                             Text("Benford Chi-Squared: ${benford.chiSquared.toPlainString()} (Critical: ${benford.criticalValueP05.toPlainString()})")
                             Text("30-Day Cash Forecast: ${store.formatMoney(forecast.forecast30Days)}")

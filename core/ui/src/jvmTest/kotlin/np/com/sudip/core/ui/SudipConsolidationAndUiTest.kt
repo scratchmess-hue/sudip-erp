@@ -126,5 +126,32 @@ class SudipConsolidationAndUiTest {
 
         assertTrue(store.trialBalance().isBalanced)
         assertTrue(store.balanceSheet().isBalanced)
+
+        // Branding + Formatted HTML Report + Encrypted Backup + CSV Import Round-Trip
+        store.companyProfile = CompanyProfile(
+            companyName = "Everest Chartered Associates",
+            panVatNo = "301999888",
+            address = "Putalisadak, Kathmandu",
+            signatoryName = "CA Sudip",
+            logoBase64 = "data:image/png;base64,iVBORw0KGgo=",
+        )
+        val reportHtml = store.buildFormattedReportHtml()
+        assertTrue(reportHtml.contains("Everest Chartered Associates"))
+        assertTrue(reportHtml.contains("301999888"))
+        assertTrue(reportHtml.contains("data:image/png;base64,iVBORw0KGgo="))
+
+        val backupJson = store.exportEncryptedBackup("StrongPass2083")
+        val csvExport = store.exportCsvReport()
+
+        val restoredStore = SudipStore()
+        val restoredCount = restoredStore.importEncryptedBackup(backupJson, "StrongPass2083")
+        assertEquals(store.ledger.allEntries().size, restoredCount)
+        assertEquals("Everest Chartered Associates", restoredStore.companyProfile.companyName)
+        assertTrue(restoredStore.trialBalance().isBalanced)
+
+        val csvStore = SudipStore()
+        val importedCsvCount = csvStore.importCsvVouchers(csvExport)
+        assertEquals(store.ledger.allEntries().size, importedCsvCount)
+        assertTrue(csvStore.trialBalance().isBalanced)
     }
 }

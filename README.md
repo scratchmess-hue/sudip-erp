@@ -25,17 +25,17 @@ flowchart TB
 
 ## Dual-Lens Experience
 1. **Simple / Guided Mode (Default):** Zero accounting jargon. High-contrast `56dp+` action tiles (**Money In / पैसा आयो**, **Money Out / पैसा गयो**, **Make Bill / बिल बनाउनुहोस्**, **Who Owes Me / उधारो लिने**, **Who I Owe / तिर्न बाँकी**, **My Stock / स्टक**, **My Staff / कर्मचारी**, **Business Health / व्यापार अवस्था**), 3-step visual wizards, traffic-light gauges, and a 1-tap **Try Demo Business** sandbox.
-2. **Pro / Auditor Mode:** Material 3 Adaptive workspace (`NavigationRail` + multi-pane grids), Trial Balance, NAS/NFRS Balance Sheet, Trading & P&L, 9-Sector toggle hub, 100% offline Local AI Auditor, **Verify Ledger Integrity**, and one-click **CA Audit Binder ZIP**.
+2. **Pro / Auditor Mode:** Material 3 Adaptive workspace (`NavigationRail` + multi-pane grids), Trial Balance, NAS/NFRS Balance Sheet, Trading & P&L, inbuilt offline SVG charts, 9-Sector toggle hub, 100% offline Deterministic Anomaly & Integrity Auditor, **Verify Ledger Integrity** (`SHA-256` tamper-proof seal), Firm Branding & Custom Logo A4 PDF / HTML exports, `.sudipbackup` AES-256-GCM backup/restore, GL CSV import/export, and Tally XML export.
 
-### Real Android Device Showcase (`SUDIP-v1.1.1.apk` on Android 15)
+### Real Android Device Showcase (`SUDIP-v1.2.0.apk` on Android 15)
 
-| Simple Mode (Home) | Pro: Double-Entry Voucher | Pro: VAT + 10% QR + CBMS | Pro: FY 2083/84 Payroll + SSF |
-| :---: | :---: | :---: | :---: |
-| ![Simple Mode Home](docs/tutorial/images/01_simple_mode_home.png) | ![Pro Voucher Entry](docs/tutorial/images/02_pro_voucher_entry.png) | ![VAT & CBMS](docs/tutorial/images/03_calc_vat_cbms.png) | ![Payroll SSF 31%](docs/tutorial/images/04_calc_payroll_ssf31.png) |
-
-| Pro: Reducing-Balance EMI | Pro: Trial Balance & Balance Sheet | Pro: Offline AI & CSV Export |
+| Simple Mode (Nepali Khata) | Pro: Double-Entry Voucher | Pro: VAT + 10% QR + CBMS |
 | :---: | :---: | :---: |
-| ![Loan EMI Schedule](docs/tutorial/images/05_calc_emi_schedule.png) | ![Trial Balance & BS](docs/tutorial/images/06_reports_trial_balance_bs.png) | ![AI Audit & Export](docs/tutorial/images/07_ai_audit_and_export.png) |
+| ![Simple Mode Nepali Khata](docs/tutorial/images/01_nepali_khata_simple.png) | ![Pro Voucher Entry](docs/tutorial/images/02_pro_voucher_entry.png) | ![VAT & CBMS](docs/tutorial/images/03_calc_vat_cbms.png) |
+
+| Pro: FY 2083/84 Payroll + SSF | Pro: Inbuilt Charts & Trial Balance | Pro: Branding, A4 PDF, Backup & Audit |
+| :---: | :---: | :---: |
+| ![Payroll SSF 31%](docs/tutorial/images/04_calc_payroll_ssf31.png) | ![Inbuilt Charts & Reports](docs/tutorial/images/05_inbuilt_charts_reports.png) | ![Branding, PDF, Backup & Audit](docs/tutorial/images/06_branding_pdf_backup_audit.png) |
 
 ---
 

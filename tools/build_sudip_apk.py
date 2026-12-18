@@ -196,7 +196,7 @@ def build_sudip_binary_manifest() -> bytes:
         "action",                               # 20
         "category",                             # 21
         "np.com.sudip.erp",                     # 22
-        "1.1.1",                                # 23
+        "1.2.0",                                # 23
         "np.com.sudip.android.MainActivity",    # 24
         "android.intent.action.MAIN",           # 25
         "android.intent.category.LAUNCHER",     # 26
@@ -222,8 +222,8 @@ def build_sudip_binary_manifest() -> bytes:
     body = bytearray()
     body += _axml_start_ns(0, 1)
     body += _axml_start_tag(NO_NS, 14, [
-        (NS, 11, 0xFFFFFFFF, 0x10, 3),          # versionCode=3
-        (NS, 12, 23, 0x03, 23),                 # versionName="1.1.1"
+        (NS, 11, 0xFFFFFFFF, 0x10, 4),          # versionCode=4
+        (NS, 12, 23, 0x03, 23),                 # versionName="1.2.0"
         (NO_NS, 15, 22, 0x03, 22),              # package="np.com.sudip.erp"
     ])
     body += _axml_start_tag(NO_NS, 16, [
@@ -332,6 +332,7 @@ def main() -> Path:
     k25_stdlib = next(gradle_cache.glob("org.jetbrains.kotlin/kotlin-stdlib/2.5.0/*/kotlin-stdlib-2.5.0.jar"))
     k25_ser_core = next(gradle_cache.glob("org.jetbrains.kotlinx/kotlinx-serialization-core-jvm/1.13.0/*/kotlinx-serialization-core-jvm-1.13.0.jar"))
     k25_ser_json = next(gradle_cache.glob("org.jetbrains.kotlinx/kotlinx-serialization-json-jvm/1.13.0/*/kotlinx-serialization-json-jvm-1.13.0.jar"))
+    k25_ser_plugin = next(gradle_cache.glob("org.jetbrains.kotlin/kotlin-serialization-compiler-plugin-embeddable/2.5.0/*/kotlin-serialization-compiler-plugin-embeddable-2.5.0.jar"))
 
     sudip_jars = [
         SUDIP_ROOT / "core/math-engine/build/libs/math-engine-jvm-1.0.0.jar",
@@ -380,6 +381,7 @@ def main() -> Path:
             "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
             "-no-stdlib", "-no-reflect", "-jvm-target", "17",
             "-Xskip-metadata-version-check",
+            f"-Xplugin={k25_ser_plugin}",
             "-classpath", ":".join(runtime_cp),
             "-d", str(android_app_jar),
             str(SUDIP_ROOT / "core/ui/src/commonMain/kotlin/np/com/sudip/core/ui/SudipStore.kt"),
@@ -470,7 +472,7 @@ def main() -> Path:
     )
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    signed_apk = DIST_DIR / "SUDIP-v1.1.1.apk"
+    signed_apk = DIST_DIR / "SUDIP-v1.2.0.apk"
     print("[6/6] Signing with Google apksig (Scheme v1 + v2 + v3)...", flush=True)
     res = subprocess.run(
         [
