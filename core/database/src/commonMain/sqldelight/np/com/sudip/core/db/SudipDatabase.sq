@@ -1,0 +1,146 @@
+CREATE TABLE accounts (
+    id TEXT NOT NULL PRIMARY KEY,
+    code TEXT NOT NULL,
+    name_en TEXT NOT NULL,
+    name_ne TEXT NOT NULL,
+    type TEXT NOT NULL,
+    parent_id TEXT,
+    is_cash_or_bank INTEGER NOT NULL DEFAULT 0,
+    is_current INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE journal_entries (
+    id TEXT NOT NULL PRIMARY KEY,
+    voucher_number TEXT NOT NULL,
+    voucher_type TEXT NOT NULL,
+    sector_id TEXT NOT NULL,
+    bs_date TEXT NOT NULL,
+    ad_date TEXT NOT NULL,
+    narration TEXT NOT NULL,
+    is_memo INTEGER NOT NULL DEFAULT 0,
+    created_at_utc TEXT NOT NULL
+);
+
+CREATE TABLE journal_lines (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    entry_id TEXT NOT NULL REFERENCES journal_entries(id) ON DELETE CASCADE,
+    account_id TEXT NOT NULL REFERENCES accounts(id),
+    debit_paisa INTEGER NOT NULL,
+    credit_paisa INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'NPR',
+    cost_centre_id TEXT,
+    party_id TEXT,
+    narration TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE audit_log (
+    seq_no INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    timestamp_utc TEXT NOT NULL,
+    bs_date TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    sector_id TEXT NOT NULL,
+    entity_type TEXT NOT NULL,
+    entity_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    prev_hash TEXT NOT NULL,
+    entry_hash TEXT NOT NULL
+);
+
+CREATE TABLE sector_events (
+    id TEXT NOT NULL PRIMARY KEY,
+    sector_id TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    bs_date TEXT NOT NULL,
+    ad_date TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    gl_entry_id TEXT NOT NULL
+);
+
+CREATE TABLE cbms_queue (
+    id TEXT NOT NULL PRIMARY KEY,
+    invoice_no TEXT NOT NULL,
+    bs_date TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'PENDING',
+    retry_count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE rbac_users (
+    id TEXT NOT NULL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL,
+    role TEXT NOT NULL,
+    pin_hash TEXT NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE app_settings (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+insertAccount:
+INSERT OR REPLACE INTO accounts(id, code, name_en, name_ne, type, parent_id, is_cash_or_bank, is_current)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+selectAllAccounts:
+SELECT * FROM accounts ORDER BY code ASC;
+
+insertJournalEntry:
+INSERT INTO journal_entries(id, voucher_number, voucher_type, sector_id, bs_date, ad_date, narration, is_memo, created_at_utc)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+insertJournalLine:
+INSERT INTO journal_lines(entry_id, account_id, debit_paisa, credit_paisa, currency, cost_centre_id, party_id, narration)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+selectAllJournalEntries:
+SELECT * FROM journal_entries ORDER BY ad_date ASC, voucher_number ASC;
+
+selectJournalLinesByEntry:
+SELECT * FROM journal_lines WHERE entry_id = ? ORDER BY id ASC;
+
+selectAllJournalLines:
+SELECT * FROM journal_lines ORDER BY id ASC;
+
+insertAuditLog:
+INSERT INTO audit_log(timestamp_utc, bs_date, user_id, role, sector_id, entity_type, entity_id, action, payload_json, prev_hash, entry_hash)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+selectLastAuditLog:
+SELECT * FROM audit_log ORDER BY seq_no DESC LIMIT 1;
+
+selectAllAuditLogs:
+SELECT * FROM audit_log ORDER BY seq_no ASC;
+
+tamperAuditPayloadForTest:
+UPDATE audit_log SET payload_json = ? WHERE seq_no = ?;
+
+insertSectorEvent:
+INSERT INTO sector_events(id, sector_id, event_type, bs_date, ad_date, payload_json, gl_entry_id)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+selectAllSectorEvents:
+SELECT * FROM sector_events ORDER BY ad_date ASC;
+
+insertCbmsQueue:
+INSERT OR REPLACE INTO cbms_queue(id, invoice_no, bs_date, payload_json, status, retry_count)
+VALUES (?, ?, ?, ?, ?, ?);
+
+selectPendingCbms:
+SELECT * FROM cbms_queue WHERE status = 'PENDING';
+
+upsertUser:
+INSERT OR REPLACE INTO rbac_users(id, username, display_name, role, pin_hash, active)
+VALUES (?, ?, ?, ?, ?, ?);
+
+selectUserByUsername:
+SELECT * FROM rbac_users WHERE username = ?;
+
+upsertSetting:
+INSERT OR REPLACE INTO app_settings(key, value) VALUES (?, ?);
+
+selectSetting:
+SELECT value FROM app_settings WHERE key = ?;

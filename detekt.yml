@@ -1,0 +1,30 @@
+build:
+  maxIssues: 0
+
+comments:
+  ForbiddenComment:
+    active: true
+    comments:
+      - 'TODO:'
+      - 'FIXME:'
+      - 'STOPSHIP:'
+      - 'TODO'
+      - 'FIXME'
+
+style:
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - 'kotlin.TODO'
+  MaxLineLength:
+    active: false
+
+complexity:
+  TooManyFunctions:
+    active: false
+  LongMethod:
+    active: false
+  LongParameterList:
+    active: false
+  CyclomaticComplexMethod:
+    active: false

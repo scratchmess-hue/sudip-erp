@@ -1,0 +1,9 @@
+{
+  "name": "SUDIP — Smart Unified Digital Integrated Platform",
+  "short_name": "SUDIP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B57D0",
+  "description": "Offline-first unified economic & 9-sector ERP with zero ads and zero tracking."
+}

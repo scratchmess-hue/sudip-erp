@@ -1,0 +1,341 @@
+package np.com.sudip.core.ui
+
+import np.com.sudip.core.ai.AuditAnomaly
+import np.com.sudip.core.ai.BenfordResult
+import np.com.sudip.core.ai.CashFlowForecast
+import np.com.sudip.core.ai.LocalAiAuditor
+import np.com.sudip.core.ai.ScheduledCashItem
+import np.com.sudip.core.export.EnterpriseStarSchemaBundle
+import np.com.sudip.core.export.ExportAndBiEngine
+import np.com.sudip.core.i18n.LocalizationRegistry
+import np.com.sudip.core.i18n.NumberFormatter
+import np.com.sudip.core.i18n.NumberGroupingStyle
+import np.com.sudip.core.math.BalanceSheetReport
+import np.com.sudip.core.math.FixedDecimal
+import np.com.sudip.core.math.GeneralLedger
+import np.com.sudip.core.math.JournalEntry
+import np.com.sudip.core.math.JournalLine
+import np.com.sudip.core.math.Money
+import np.com.sudip.core.math.NepalPayrollInput
+import np.com.sudip.core.math.ProfitAndLossReport
+import np.com.sudip.core.math.TrialBalanceReport
+import np.com.sudip.core.math.VatRate
+import np.com.sudip.core.math.VoucherType
+import np.com.sudip.sector.accounting.AccountingErpModule
+import np.com.sudip.sector.accounting.PaymentMode
+import np.com.sudip.sector.accounting.StandardNepalChartOfAccounts
+import np.com.sudip.sector.accounting.TaxInvoice
+import np.com.sudip.sector.accounting.TaxInvoiceLine
+import np.com.sudip.sector.agritech.AgriTechModule
+import np.com.sudip.sector.agritech.MilkCollectionRecord
+import np.com.sudip.sector.construction.ConstructionModule
+import np.com.sudip.sector.construction.MeasurementBookEntry
+import np.com.sudip.sector.cooperative.CooperativeModule
+import np.com.sudip.sector.education.EducationModule
+import np.com.sudip.sector.education.StudentFeeReceipt
+import np.com.sudip.sector.energy.EnergyUtilityModule
+import np.com.sudip.sector.healthcare.ClinicEncounter
+import np.com.sudip.sector.healthcare.HealthcareModule
+import np.com.sudip.sector.healthcare.PharmacyBatch
+import np.com.sudip.sector.hospitality.GuestFolio
+import np.com.sudip.sector.hospitality.HospitalityModule
+import np.com.sudip.sector.logistics.ConsignmentNoteBillty
+import np.com.sudip.sector.logistics.LogisticsModule
+
+enum class AppLensMode { SIMPLE_GUIDED, PRO_AUDITOR }
+
+data class SectorInfo(
+    val id: String,
+    val titleKey: String,
+    val alwaysActive: Boolean = false,
+)
+
+class SudipStore {
+    val accounting = AccountingErpModule()
+    val agriTech = AgriTechModule()
+    val healthcare = HealthcareModule()
+    val logistics = LogisticsModule()
+    val energy = EnergyUtilityModule()
+    val hospitality = HospitalityModule()
+    val education = EducationModule()
+    val construction = ConstructionModule()
+    val cooperative = CooperativeModule()
+
+    val allSectors: List<SectorInfo> = listOf(
+        SectorInfo("accounting-erp", "sector.accounting", alwaysActive = true),
+        SectorInfo("agritech", "sector.agritech"),
+        SectorInfo("healthcare", "sector.healthcare"),
+        SectorInfo("logistics", "sector.logistics"),
+        SectorInfo("energy-utility", "sector.energy"),
+        SectorInfo("hospitality", "sector.hospitality"),
+        SectorInfo("education", "sector.education"),
+        SectorInfo("construction", "sector.construction"),
+        SectorInfo("cooperative", "sector.cooperative"),
+    )
+
+    var ledger: GeneralLedger = newLedger()
+        private set
+
+    var activeSectors: Set<String> = allSectors.map { it.id }.toSet()
+        private set
+
+    var lensMode: AppLensMode = AppLensMode.SIMPLE_GUIDED
+    var localeCode: String = "en-US"
+    var useDevanagariDigits: Boolean = false
+    var groupingStyle: NumberGroupingStyle = NumberGroupingStyle.SOUTH_ASIAN_LAKH_CRORE
+    var isDemoLoaded: Boolean = false
+        private set
+
+    private fun newLedger(): GeneralLedger = GeneralLedger("NPR").apply {
+        registerAccounts(StandardNepalChartOfAccounts.ALL)
+    }
+
+    fun t(key: String, vararg args: Pair<String, String>): String =
+        LocalizationRegistry.translate(localeCode, key, *args)
+
+    fun formatMoney(money: Money): String = NumberFormatter.formatMoney(
+        paisa = money.paisa,
+        currency = money.currency,
+        grouping = groupingStyle,
+        useDevanagariDigits = useDevanagariDigits,
+        useNepaliSymbol = localeCode == "ne-NP" || localeCode == "new-NP",
+    )
+
+    fun toggleSector(sectorId: String) {
+        if (sectorId == "accounting-erp") return
+        activeSectors = if (sectorId in activeSectors) activeSectors - sectorId else activeSectors + sectorId
+    }
+
+    fun recordSimpleMoneyIn(amount: Money, narration: String, isDigital: Boolean) {
+        val acc = if (isDigital) "1002" else "1001"
+        val idx = ledger.allEntries().size + 1
+        ledger.post(
+            JournalEntry(
+                id = "SM-IN-$idx",
+                voucherNumber = "RC-$idx",
+                voucherType = VoucherType.RECEIPT,
+                sectorId = "accounting-erp",
+                bsDate = "2083-04-15",
+                adDate = "2026-07-31",
+                narration = narration,
+                lines = listOf(
+                    JournalLine(acc, debit = amount, narration = narration),
+                    JournalLine("4001", credit = amount, narration = narration),
+                ),
+            )
+        )
+    }
+
+    fun recordSimpleMoneyOut(amount: Money, narration: String, isDigital: Boolean) {
+        val acc = if (isDigital) "1002" else "1001"
+        val idx = ledger.allEntries().size + 1
+        ledger.post(
+            JournalEntry(
+                id = "SM-OUT-$idx",
+                voucherNumber = "PY-$idx",
+                voucherType = VoucherType.PAYMENT,
+                sectorId = "accounting-erp",
+                bsDate = "2083-04-15",
+                adDate = "2026-07-31",
+                narration = narration,
+                lines = listOf(
+                    JournalLine("5200", debit = amount, narration = narration),
+                    JournalLine(acc, credit = amount, narration = narration),
+                ),
+            )
+        )
+    }
+
+    fun loadDemoBusinessNineSectors() {
+        ledger = newLedger()
+        // Opening Capital
+        ledger.post(
+            JournalEntry(
+                id = "DEMO-CAP",
+                voucherNumber = "JV-0001",
+                voucherType = VoucherType.RECEIPT,
+                sectorId = "accounting-erp",
+                bsDate = "2083-04-01",
+                adDate = "2026-07-17",
+                narration = "Opening Owner Capital",
+                lines = listOf(
+                    JournalLine("1002", debit = Money.npr(2_500_000)),
+                    JournalLine("3001", credit = Money.npr(2_500_000)),
+                ),
+            )
+        )
+        // Sector 1: Tax Invoice (QR Digital Discount) + Payroll SSF 31%
+        val (invEntry, _) = accounting.postTaxInvoice(
+            TaxInvoice(
+                invoiceNo = "SI-2083-001",
+                partyId = "CUST-KATHMANDU-01",
+                partyPan = "601234567",
+                bsDate = "2083-04-02",
+                adDate = "2026-07-18",
+                paymentMode = PaymentMode.QR_DIGITAL,
+                lines = listOf(TaxInvoiceLine("ITEM-01", "Organic Tea Lot", 10, Money.npr(10_000), VatRate.STANDARD_13)),
+            )
+        )
+        ledger.post(invEntry)
+        val (_, payEntry) = accounting.postMonthlyPayroll(
+            voucherNo = "PAY-2083-04",
+            employeeId = "EMP-01",
+            bsDate = "2083-04-30",
+            adDate = "2026-08-15",
+            input = NepalPayrollInput(Money.npr(100_000), Money.npr(50_000), isSsfEnrolled = true),
+        )
+        ledger.post(payEntry)
+
+        // Sector 2: AgriTech Milk Collection
+        val (_, agriEntry) = agriTech.recordMilkCollection(
+            MilkCollectionRecord(
+                receiptId = "MC-001",
+                farmerId = "FARMER-KAVRE-1",
+                bsDate = "2083-04-05",
+                adDate = "2026-07-21",
+                liters = FixedDecimal.fromLong(200),
+                fatPercent = FixedDecimal.parse("4.5"),
+                snfPercent = FixedDecimal.parse("8.5"),
+                baseRatePerFatUnit = Money.npr(15),
+                inputCreditDeduction = Money.npr(2_000),
+            )
+        )
+        ledger.post(agriEntry)
+
+        // Sector 3: Healthcare FEFO Encounter
+        val (hcEntry, _) = healthcare.recordEncounterAndDispense(
+            encounter = ClinicEncounter(
+                encounterId = "ENC-001",
+                patientId = "PAT-101",
+                patientName = "Sita Sharma",
+                bsDate = "2083-04-06",
+                adDate = "2026-07-22",
+                diagnosisIcd10 = "J06.9",
+                consultationFee = Money.npr(800),
+                insuranceCoveredAmount = Money.npr(500),
+                dispensedDrugCode = "PARA-500",
+                dispensedQty = 10L,
+            ),
+            batches = listOf(
+                PharmacyBatch("B-1", "PARA-500", "Paracetamol 500mg", 100L, "2085-01-01", Money.npr(5), Money.npr(10))
+            ),
+            currentBsDate = "2083-04-06",
+        )
+        ledger.post(hcEntry)
+
+        // Sector 4: Logistics Billty
+        ledger.post(
+            logistics.postConsignmentBillty(
+                ConsignmentNoteBillty(
+                    billtyNo = "BLT-001",
+                    clientId = "CLIENT-BIRGUNJ",
+                    vehicleNo = "BA 2 KHA 4455",
+                    bsDate = "2083-04-08",
+                    adDate = "2026-07-24",
+                    freightCharge = Money.npr(45_000),
+                    distanceKm = FixedDecimal.fromLong(270),
+                    fuelLitersConsumed = FixedDecimal.fromLong(60),
+                    expectedKmPerLiter = FixedDecimal.parse("4.5"),
+                )
+            )
+        )
+
+        // Sector 5: Energy & Utility (5% VAT >50 units)
+        val (_, energyEntry) = energy.generateMeterBill("UTL-001", "CONS-POKHARA", "2083-04-10", "2026-07-26", 120L)
+        ledger.post(energyEntry)
+
+        // Sector 6: Hospitality Folio
+        ledger.post(
+            hospitality.settleGuestFolio(
+                GuestFolio(
+                    folioNo = "FOL-001",
+                    guestId = "GUEST-ANNAPURNA",
+                    timsPermitNo = "TIMS-2083-99",
+                    roomChargesNpr = Money.npr(18_000),
+                    fnbChargesNpr = Money.npr(6_000),
+                    fnbRecipeCostNpr = Money.npr(1_800),
+                    bsDate = "2083-04-12",
+                    adDate = "2026-07-28",
+                    isDigitalPayment = true,
+                )
+            )
+        )
+
+        // Sector 7: Education Fee Receipt
+        ledger.post(
+            education.postFeeReceipt(
+                StudentFeeReceipt(
+                    receiptNo = "EDU-001",
+                    studentId = "STU-2083-07",
+                    bsDate = "2083-04-14",
+                    adDate = "2026-07-30",
+                    grossTuitionFee = Money.npr(35_000),
+                    scholarshipDiscount = Money.npr(5_000),
+                    libraryLateFine = Money.npr(200),
+                )
+            )
+        )
+
+        // Sector 8: Construction IPC
+        val (_, ipcEntry) = construction.generateIpc(
+            ipcNo = "IPC-001",
+            projectId = "PRJ-BRIDGE-01",
+            clientId = "DOR-NEPAL",
+            bsDate = "2083-04-16",
+            adDate = "2026-08-01",
+            measurements = listOf(
+                MeasurementBookEntry(
+                    itemCode = "BOQ-3.1",
+                    description = "RCC M25 Concrete",
+                    count = FixedDecimal.ONE,
+                    lengthM = FixedDecimal.fromLong(10),
+                    breadthM = FixedDecimal.fromLong(5),
+                    heightM = FixedDecimal.parse("0.5"),
+                    boqUnitRate = Money.npr(18_000),
+                )
+            ),
+            mobilizationRecovery = Money.npr(20_000),
+        )
+        ledger.post(ipcEntry)
+
+        // Sector 9: Cooperative Savings Collection
+        ledger.post(
+            cooperative.postMemberSavingsCollection(
+                receiptNo = "COOP-001",
+                memberId = "MEM-088",
+                bsDate = "2083-04-18",
+                adDate = "2026-08-03",
+                depositAmount = Money.npr(25_000),
+            )
+        )
+
+        isDemoLoaded = true
+    }
+
+    fun resetClean() {
+        ledger = newLedger()
+        isDemoLoaded = false
+    }
+
+    fun trialBalance(): TrialBalanceReport = ledger.trialBalance()
+    fun profitAndLoss(): ProfitAndLossReport = ledger.profitAndLoss()
+    fun balanceSheet(): BalanceSheetReport = ledger.balanceSheet()
+    fun starSchema(): EnterpriseStarSchemaBundle = ExportAndBiEngine.buildStarSchema(ledger)
+
+    fun runLocalAiAudit(): Triple<List<AuditAnomaly>, BenfordResult, CashFlowForecast> {
+        val entries = ledger.allEntries()
+        val dups = LocalAiAuditor.detectDuplicateVouchers(entries)
+        val amounts = entries.map { it.totalDebit() }
+        val benford = LocalAiAuditor.benfordFirstDigitTest(amounts)
+        val cash = ledger.balanceSheet().assetLines.filterKeys { it == "1001" || it == "1002" }.values
+            .fold(Money.ZERO_NPR) { acc, m -> acc + m }
+        val forecast = LocalAiAuditor.forecastCashFlow(
+            currentCash = cash,
+            scheduledItems = listOf(
+                ScheduledCashItem("AR-30", 15, Money.npr(50_000), isInflow = true),
+                ScheduledCashItem("AP-30", 25, Money.npr(20_000), isInflow = false),
+            ),
+        )
+        return Triple(dups, benford, forecast)
+    }
+}
