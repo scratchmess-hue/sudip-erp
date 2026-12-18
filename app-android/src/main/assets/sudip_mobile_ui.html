@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SUDIP (सुदीप)</title>
+<style>
+  :root {
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --primary: #0B57D0;
+    --green: #006C4C;
+    --red: #B3261E;
+    --amber: #7D5700;
+    --purple: #6750A4;
+    --teal: #006874;
+    --text: #1A1C1E;
+    --muted: #5E6368;
+    --border: #E0E4EA;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); padding-bottom: 76px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 10; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .brand-sub { font-size: 11px; color: var(--primary); font-weight: 600; margin-top: 2px; }
+  .top-actions { display: flex; gap: 6px; }
+  .btn-pill {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 7px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  }
+  .btn-pill.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .container { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 14px;
+    border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .health-card { background: #E8F0FE; border-color: #C2D7FA; }
+  .health-msg { font-size: 15px; font-weight: 700; color: #0842A0; line-height: 1.35; }
+  .row { display: flex; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile {
+    min-height: 68px; border: none; border-radius: 16px; color: #fff;
+    font-size: 14px; font-weight: 700; padding: 12px; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .tile-sub { font-size: 11px; opacity: 0.9; font-weight: 500; }
+  .btn-action {
+    min-height: 44px; border: none; border-radius: 12px; padding: 10px 14px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .banner {
+    background: #E6F4EA; border: 1px solid #A8DAB5; color: #0D652D;
+    padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  }
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff;
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center;
+  }
+  .nav-item {
+    border: none; background: transparent; color: var(--muted); font-size: 12px;
+    font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 12px;
+  }
+  .nav-item.active { color: var(--primary); font-weight: 800; }
+  .sector-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
+  }
+  .sector-row:last-child { border-bottom: none; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+    background: #E6F4EA; color: #0D652D;
+  }
+  .badge.off { background: #F1F3F4; color: #5F6368; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--border); }
+  .kv:last-child { border-bottom: none; }
+  input, select {
+    width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #C4C7C5;
+    font-size: 15px; margin-top: 4px; background: #fff;
+  }
+  label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="brand-title" id="appTitle">SUDIP (सुदीप)</div>
+      <div class="brand-sub" id="modeSubtitle">BS 2083/84 | Simple Mode</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-pill" id="langBtn" onclick="cycleLang()">en-US</button>
+      <button class="btn-pill primary" id="lensBtn" onclick="toggleLens()">Pro Mode</button>
+    </div>
+  </div>
+
+  <div class="container" id="mainContent"></div>
+
+  <div class="bottom-nav" id="bottomNav"></div>
+
+<script>
+let state = null;
+let currentTab = 0;
+let wizardMode = null;
+let bannerMsg = "";
+
+function refresh() {
+  state = JSON.parse(SudipBridge.getStateJson());
+  document.getElementById("appTitle").innerText = state.appTitle;
+  document.getElementById("modeSubtitle").innerText = "BS 2083/84 | " + state.modeLabel + " | " + state.entriesCount + " Vouchers";
+  document.getElementById("langBtn").innerText = state.localeCode;
+  document.getElementById("lensBtn").innerText = state.isSimple ? "Pro Mode" : "Simple Mode";
+  renderNav();
+  renderBody();
+}
+
+function cycleLang() {
+  SudipBridge.cycleLocale();
+  refresh();
+}
+
+function toggleLens() {
+  SudipBridge.toggleLens();
+  currentTab = 0;
+  wizardMode = null;
+  refresh();
+}
+
+function loadDemo() {
+  bannerMsg = SudipBridge.loadDemoNineSectors();
+  refresh();
+}
+
+function resetDemo() {
+  bannerMsg = SudipBridge.resetDemo();
+  refresh();
+}
+
+function toggleSector(id) {
+  SudipBridge.toggleSector(id);
+  refresh();
+}
+
+function openWizard(type) {
+  wizardMode = type;
+  renderBody();
+}
+
+function submitWizard() {
+  const amt = document.getElementById("wizAmt").value;
+  const note = document.getElementById("wizNote").value;
+  const dig = document.getElementById("wizDigital").checked;
+  bannerMsg = SudipBridge.postSimpleEntry(wizardMode, amt, note, dig);
+  wizardMode = null;
+  refresh();
+}
+
+function verifyIntegrity() {
+  bannerMsg = SudipBridge.verifyIntegrity();
+  refresh();
+}
+
+function renderNav() {
+  const nav = document.getElementById("bottomNav");
+  const tabs = state.isSimple
+    ? ["Home", "9 Sectors", "Health"]
+    : ["Vouchers", "Trial Bal & P&L", "9 Sectors", "AI & Audit"];
+  nav.innerHTML = tabs.map((t, i) =>
+    `<button class="nav-item ${currentTab === i ? 'active' : ''}" onclick="currentTab=${i};wizardMode=null;renderNav();renderBody();">${t}</button>`
+  ).join("");
+}
+
+function renderBody() {
+  const el = document.getElementById("mainContent");
+  let html = "";
+  if (bannerMsg) {
+    html += `<div class="banner">${bannerMsg}</div>`;
+  }
+
+  if (wizardMode) {
+    const isOut = wizardMode === "OUT";
+    html += `
+      <div class="card">
+        <div style="font-size:17px;font-weight:800;margin-bottom:8px;">${isOut ? state.labels.moneyOut : state.labels.moneyIn}</div>
+        <label>Amount (NPR)</label>
+        <input id="wizAmt" type="number" value="1500" />
+        <label>Description</label>
+        <input id="wizNote" type="text" value="${isOut ? 'Shop Supplies' : 'Customer QR Sale'}" />
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+          <input id="wizDigital" type="checkbox" checked style="width:auto;" />
+          QR / Digital Payment (10% VAT Discount Eligible)
+        </label>
+        <div class="row" style="margin-top:14px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="wizardMode=null;renderBody()">Cancel</button>
+          <button class="btn-action btn-primary" style="flex:1" onclick="submitWizard()">Save & Post</button>
+        </div>
+      </div>
+    `;
+    el.innerHTML = html;
+    return;
+  }
+
+  if (state.isSimple) {
+    if (currentTab === 0) {
+      html += `
+        <div class="card health-card">
+          <div class="health-msg">${state.healthSentence}</div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn-action btn-primary" onclick="loadDemo()">${state.labels.tryDemo}</button>
+            ${state.isDemoLoaded ? `<button class="btn-action btn-outline" onclick="resetDemo()">Reset</button>` : ``}
+          </div>
+        </div>
+        <div class="grid-2">
+          <button class="tile" style="background:var(--green)" onclick="openWizard('IN')"><div>${state.labels.moneyIn}</div><div class="tile-sub">+ Cash / QR</div></button>
+          <button class="tile" style="background:var(--red)" onclick="openWizard('OUT')"><div>${state.labels.moneyOut}</div><div class="tile-sub">- Expense / Bill</div></button>
+          <button class="tile" style="background:var(--primary)" onclick="openWizard('IN')"><div>${state.labels.makeBill}</div><div class="tile-sub">VAT 13% / 5%</div></button>
+          <button class="tile" style="background:var(--amber)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.whoOwesMe}</div><div class="tile-sub">AR Aging</div></button>
+          <button class="tile" style="background:var(--purple)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.whoIOwe}</div><div class="tile-sub">AP Payable</div></button>
+          <button class="tile" style="background:var(--teal)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStock}</div><div class="tile-sub">FIFO / FEFO</div></button>
+          <button class="tile" style="background:#3F51B5" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStaff}</div><div class="tile-sub">SSF 31% Payroll</div></button>
+          <button class="tile" style="background:#2E7D32" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.businessHealth}</div><div class="tile-sub">Traffic Light</div></button>
+        </div>
+      `;
+    } else if (currentTab === 1) {
+      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">9 Unified Sector Workspaces</div>`;
+      state.sectors.forEach(s => {
+        html += `<div class="sector-row" onclick="toggleSector('${s.id}')">
+          <span>${s.title}</span>
+          <span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px;">Business Health (0 Paisa Drift)</div>
+          <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
+          <div class="kv"><span>Liabilities + Equity</span><b>${state.liabEqFormatted}</b></div>
+          <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
+          <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
+          <div class="kv"><span>Balance Sheet Invariant</span><b style="color:var(--green)">${state.isBalanced ? 'GREEN (BALANCED)' : 'CHECK'}</b></div>
+        </div>
+      `;
+    }
+  } else {
+    if (currentTab === 0) {
+      html += `<div class="row"><button class="btn-action btn-primary" onclick="loadDemo()">${state.labels.tryDemo}</button><button class="btn-action btn-outline" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button></div>`;
+      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">General Ledger Vouchers (${state.entriesCount})</div>`;
+      state.recentVouchers.forEach(v => {
+        html += `<div class="kv"><span><b>${v.no}</b> [${v.sector}]<br><small style="color:var(--muted)">${v.bsDate} | ${v.narration}</small></span><b>${v.amount}</b></div>`;
+      });
+      html += `</div>`;
+    } else if (currentTab === 1) {
+      html += `
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px;">NAS / NFRS Trial Balance & Financials</div>
+          <div class="kv"><span>Total Debits</span><b>${state.totalDrFormatted}</b></div>
+          <div class="kv"><span>Total Credits</span><b>${state.totalCrFormatted}</b></div>
+          <div class="kv"><span>Trial Balance Balanced</span><b style="color:var(--green)">${state.isTbBalanced}</b></div>
+          <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
+          <div class="kv"><span>Assets == Liab + Eq</span><b style="color:var(--green)">${state.isBalanced}</b></div>
+        </div>
+      `;
+    } else if (currentTab === 2) {
+      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">9 Unified Sectors</div>`;
+      state.sectors.forEach(s => {
+        html += `<div class="sector-row" onclick="toggleSector('${s.id}')"><span>${s.title}</span><span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span></div>`;
+      });
+      html += `</div>`;
+    } else {
+      html += `
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:8px;">Offline Local AI Auditor & BI Star Schema</div>
+          <div class="kv"><span>Benford's Law Chi-Squared</span><b>${state.benfordChiSq}</b></div>
+          <div class="kv"><span>Duplicate Voucher Alerts</span><b>${state.dupCount}</b></div>
+          <div class="kv"><span>30-Day Cash Forecast</span><b>${state.forecast30d}</b></div>
+          <div class="kv"><span>BI Star Schema Fact Rows</span><b>${state.starRows} (0 paisa drift)</b></div>
+          <div style="margin-top:10px;"><button class="btn-action btn-primary" style="width:100%" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button></div>
+        </div>
+      `;
+    }
+  }
+
+  el.innerHTML = html;
+}
+
+refresh();
+</script>
+</body>
+</html>

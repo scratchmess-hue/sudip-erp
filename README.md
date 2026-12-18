@@ -27,6 +27,12 @@ flowchart TB
 1. **Simple / Guided Mode (Default):** Zero accounting jargon. High-contrast `56dp+` action tiles (**Money In / पैसा आयो**, **Money Out / पैसा गयो**, **Make Bill / बिल बनाउनुहोस्**, **Who Owes Me / उधारो लिने**, **Who I Owe / तिर्न बाँकी**, **My Stock / स्टक**, **My Staff / कर्मचारी**, **Business Health / व्यापार अवस्था**), 3-step visual wizards, traffic-light gauges, and a 1-tap **Try Demo Business** sandbox.
 2. **Pro / Auditor Mode:** Material 3 Adaptive workspace (`NavigationRail` + multi-pane grids), Trial Balance, NAS/NFRS Balance Sheet, Trading & P&L, 9-Sector toggle hub, 100% offline Local AI Auditor, **Verify Ledger Integrity**, and one-click **CA Audit Binder ZIP**.
 
+### Real Android Device Showcase (`SUDIP-v1.0.0.apk` on Android 15)
+
+| Simple Mode (English) | Simple Mode (Nepali / Devanagari) | Pro / Auditor Mode (9 Sectors) | Offline AI & SHA-256 Audit |
+| :---: | :---: | :---: | :---: |
+| ![Simple Mode Demo](docs/tutorial/images/02_simple_mode_demo_loaded.png) | ![Nepali Devanagari Mode](docs/tutorial/images/03_nepali_devanagari_mode.png) | ![Pro Mode Vouchers](docs/tutorial/images/04_pro_auditor_vouchers.png) | ![Offline AI & Audit](docs/tutorial/images/05_ai_audit_and_bi.png) |
+
 ---
 
 ## 1-Command Run & Build Guides
