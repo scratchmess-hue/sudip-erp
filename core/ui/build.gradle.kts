@@ -21,6 +21,7 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation(libs.kotlinx.datetime)
             implementation(project(":core:math-engine"))
             implementation(project(":core:i18n-calendar"))
             implementation(project(":core:database"))

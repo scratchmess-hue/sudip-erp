@@ -12,5 +12,5 @@ Every sector implements `SectorModuleProvider` (`:sudip-plugin-api`) and posts b
 8. **Construction (`:sector:construction`):** DoR/DUDBC Measurement Book (`L × B × H`), IPCs (retention, mobilization recovery, TDS, VAT), and EVM (`CPI`, `SPI`, `EAC`).
 9. **Cooperative (`:sector:cooperative`):** Reducing-balance EMI, COPOMIS `application/vnd.api+json`, NCRA/2081 caps (`1M/2.5M/5M NPR`, `15%` dividend, CIB >1M), NPA provisioning, and 15 NEFSCUN PEARLS ratios.
 
-## Consolidated 9-Sector Ledger on Android
-![Pro Mode 9-Sector Vouchers](images/04_pro_auditor_vouchers.png)
+## Consolidated Accountant Trial Balance & Balance Sheet on Android
+![Trial Balance & Balance Sheet](images/06_reports_trial_balance_bs.png)

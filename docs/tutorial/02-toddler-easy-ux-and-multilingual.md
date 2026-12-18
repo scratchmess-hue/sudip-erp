@@ -10,7 +10,7 @@
 ## Number & Language Formatting
 `NumberFormatter.formatMoney` supports South Asian Lakh/Crore (`रु. १२,३४,५६७.८९`) and International Million/Billion (`NPR 1,234,567.89`), with zero-restart runtime switching across `en-US`, `ne-NP`, `hi-IN`, `new-NP`, and external JSON language packs.
 
-## Android Live Screenshots
-| Simple Mode (Home) | Simple Mode (9-Sector Demo) | Nepali (`ne-NP`) + Devanagari |
-| :---: | :---: | :---: |
-| ![Simple Home](images/01_simple_mode_home.png) | ![Simple Demo](images/02_simple_mode_demo_loaded.png) | ![Nepali Mode](images/03_nepali_devanagari_mode.png) |
+## Android Live Screenshots (`v1.1.1`)
+| Simple Mode (Home) | Pro Mode (Double-Entry Voucher) |
+| :---: | :---: |
+| ![Simple Home](images/01_simple_mode_home.png) | ![Pro Voucher Entry](images/02_pro_voucher_entry.png) |

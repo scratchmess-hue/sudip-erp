@@ -196,7 +196,7 @@ def build_sudip_binary_manifest() -> bytes:
         "action",                               # 20
         "category",                             # 21
         "np.com.sudip.erp",                     # 22
-        "1.0.0",                                # 23
+        "1.1.1",                                # 23
         "np.com.sudip.android.MainActivity",    # 24
         "android.intent.action.MAIN",           # 25
         "android.intent.category.LAUNCHER",     # 26
@@ -222,8 +222,8 @@ def build_sudip_binary_manifest() -> bytes:
     body = bytearray()
     body += _axml_start_ns(0, 1)
     body += _axml_start_tag(NO_NS, 14, [
-        (NS, 11, 0xFFFFFFFF, 0x10, 1),          # versionCode=1
-        (NS, 12, 23, 0x03, 23),                 # versionName="1.0.0"
+        (NS, 11, 0xFFFFFFFF, 0x10, 3),          # versionCode=3
+        (NS, 12, 23, 0x03, 23),                 # versionName="1.1.1"
         (NO_NS, 15, 22, 0x03, 22),              # package="np.com.sudip.erp"
     ])
     body += _axml_start_tag(NO_NS, 16, [
@@ -445,29 +445,32 @@ def main() -> Path:
         apk_entries.append((df.name, df.read_bytes(), False))
     write_aligned_apk(unsigned_apk, apk_entries)
 
-    ks_path = BUILD_DIR / "sudip-debug-release.keystore"
-    print("[5/6] Generating PKCS12 keystore & compiling apksig verifier...", flush=True)
-    subprocess.run(
-        [
-            "keytool", "-genkeypair", "-v",
-            "-keystore", str(ks_path),
-            "-storetype", "PKCS12",
-            "-storepass", "sudiperp2026",
-            "-alias", "sudip_erp",
-            "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
-            "-dname", "CN=SUDIP ERP, OU=Open Source, O=SUDIP, L=Kathmandu, ST=Bagmati, C=NP",
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    ks_path = SUDIP_ROOT / ".sudip-release.keystore"
+    if not ks_path.exists():
+        print("[5/6] Generating persistent PKCS12 keystore...", flush=True)
+        subprocess.run(
+            [
+                "keytool", "-genkeypair", "-v",
+                "-keystore", str(ks_path),
+                "-storetype", "PKCS12",
+                "-storepass", "sudiperp2026",
+                "-alias", "sudip_erp",
+                "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
+                "-dname", "CN=SUDIP ERP, OU=Open Source, O=SUDIP, L=Kathmandu, ST=Bagmati, C=NP",
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    else:
+        print("[5/6] Reusing persistent PKCS12 keystore...", flush=True)
     subprocess.run(
         ["javac", "-cp", str(apksig_jar), "-d", str(signer_dir), str(WORKSPACE / "tools/ApkSignAndVerify.java")],
         check=True,
     )
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    signed_apk = DIST_DIR / "SUDIP-v1.0.0.apk"
+    signed_apk = DIST_DIR / "SUDIP-v1.1.1.apk"
     print("[6/6] Signing with Google apksig (Scheme v1 + v2 + v3)...", flush=True)
     res = subprocess.run(
         [

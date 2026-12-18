@@ -16,7 +16,7 @@
     --teal: #006874;
     --text: #1A1C1E;
     --muted: #5E6368;
-    --border: #E0E4EA;
+    --border: #DCE1E8;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -24,75 +24,93 @@
     background: var(--bg); color: var(--text); padding-bottom: 76px;
   }
   .topbar {
-    position: sticky; top: 0; z-index: 10; background: #fff;
-    border-bottom: 1px solid var(--border); padding: 12px 14px;
+    position: sticky; top: 0; z-index: 20; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 38px 14px 10px 14px;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .brand-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .brand-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.2; }
   .brand-sub { font-size: 11px; color: var(--primary); font-weight: 600; margin-top: 2px; }
-  .top-actions { display: flex; gap: 6px; }
+  .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
   .btn-pill {
     border: 1px solid var(--border); background: #fff; color: var(--text);
     padding: 7px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    white-space: nowrap;
   }
   .btn-pill.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .container { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .container { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
   .card {
-    background: var(--card); border-radius: 16px; padding: 14px;
-    border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    background: var(--card); border-radius: 14px; padding: 13px;
+    border: 1px solid var(--border); box-shadow: 0 1px 2px rgba(0,0,0,0.03);
   }
   .health-card { background: #E8F0FE; border-color: #C2D7FA; }
-  .health-msg { font-size: 15px; font-weight: 700; color: #0842A0; line-height: 1.35; }
-  .row { display: flex; gap: 10px; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .health-msg { font-size: 14px; font-weight: 700; color: #0842A0; line-height: 1.35; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .tile {
-    min-height: 68px; border: none; border-radius: 16px; color: #fff;
-    font-size: 14px; font-weight: 700; padding: 12px; text-align: left;
-    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+    min-height: 64px; border: none; border-radius: 14px; color: #fff;
+    font-size: 14px; font-weight: 700; padding: 11px; text-align: left;
+    display: flex; flex-direction: column; justify-content: center; gap: 3px;
   }
   .tile-sub { font-size: 11px; opacity: 0.9; font-weight: 500; }
   .btn-action {
-    min-height: 44px; border: none; border-radius: 12px; padding: 10px 14px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
+    min-height: 40px; border: none; border-radius: 10px; padding: 9px 12px;
+    font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
   .btn-primary { background: var(--primary); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
   .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
   .banner {
     background: #E6F4EA; border: 1px solid #A8DAB5; color: #0D652D;
-    padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600;
+    padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
   }
+  .banner.err { background: #FCE8E6; border-color: #F6AEA9; color: #A50E0E; }
   .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 64px; background: #fff;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: #fff;
     border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center;
+    z-index: 20;
   }
   .nav-item {
-    border: none; background: transparent; color: var(--muted); font-size: 12px;
+    border: none; background: transparent; color: var(--muted); font-size: 11px;
     font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 6px 12px;
+    padding: 6px 8px;
   }
   .nav-item.active { color: var(--primary); font-weight: 800; }
+  .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .subtab {
+    border: 1px solid var(--border); background: #fff; color: var(--muted);
+    padding: 6px 10px; border-radius: 16px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .subtab.active { background: #E8F0FE; color: var(--primary); border-color: var(--primary); }
   .sector-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
+    padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600;
   }
   .sector-row:last-child { border-bottom: none; }
   .badge {
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
     background: #E6F4EA; color: #0D652D;
   }
   .badge.off { background: #F1F3F4; color: #5F6368; }
-  .kv { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--border); }
+  .kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; border-bottom: 1px dashed var(--border); gap: 8px; }
   .kv:last-child { border-bottom: none; }
-  input, select {
-    width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #C4C7C5;
-    font-size: 15px; margin-top: 4px; background: #fff;
+  input, select, textarea {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #C4C7C5;
+    font-size: 13px; margin-top: 3px; background: #fff;
   }
-  label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-top: 8px; }
+  label { font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+  th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 700; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  pre {
+    background: #F1F3F4; padding: 8px; border-radius: 8px; font-size: 10px;
+    overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin: 6px 0 0 0;
+  }
 </style>
 </head>
 <body>
   <div class="topbar">
-    <div>
+    <div style="min-width:0;">
       <div class="brand-title" id="appTitle">SUDIP (सुदीप)</div>
       <div class="brand-sub" id="modeSubtitle">BS 2083/84 | Simple Mode</div>
     </div>
@@ -103,14 +121,22 @@
   </div>
 
   <div class="container" id="mainContent"></div>
-
   <div class="bottom-nav" id="bottomNav"></div>
 
 <script>
 let state = null;
 let currentTab = 0;
+let calcSubTab = 0; // 0: VAT/Forex, 1: Payroll, 2: Depreciation, 3: EMI, 4: Customs
 let wizardMode = null;
 let bannerMsg = "";
+let bannerErr = false;
+
+let voucherLines = [
+  { accountId: "1001", debit: "25000", credit: "0" },
+  { accountId: "4001", debit: "0", credit: "25000" }
+];
+let lastCalcResultHtml = "";
+let exportPreviewText = "";
 
 function refresh() {
   state = JSON.parse(SudipBridge.getStateJson());
@@ -122,49 +148,188 @@ function refresh() {
   renderBody();
 }
 
-function cycleLang() {
-  SudipBridge.cycleLocale();
-  refresh();
-}
-
-function toggleLens() {
-  SudipBridge.toggleLens();
-  currentTab = 0;
-  wizardMode = null;
-  refresh();
-}
-
-function loadDemo() {
-  bannerMsg = SudipBridge.loadDemoNineSectors();
-  refresh();
-}
-
-function resetDemo() {
-  bannerMsg = SudipBridge.resetDemo();
-  refresh();
-}
-
-function toggleSector(id) {
-  SudipBridge.toggleSector(id);
-  refresh();
-}
-
-function openWizard(type) {
-  wizardMode = type;
-  renderBody();
-}
+function setBanner(msg, isErr = false) { bannerMsg = msg; bannerErr = isErr; }
+function cycleLang() { SudipBridge.cycleLocale(); refresh(); }
+function toggleLens() { SudipBridge.toggleLens(); currentTab = 0; wizardMode = null; refresh(); }
+function loadDemo() { setBanner(SudipBridge.loadDemoNineSectors()); refresh(); }
+function resetDemo() { setBanner(SudipBridge.resetDemo()); refresh(); }
+function toggleSector(id) { SudipBridge.toggleSector(id); refresh(); }
+function openWizard(type) { wizardMode = type; renderBody(); }
+function verifyIntegrity() { setBanner(SudipBridge.verifyIntegrity()); refresh(); }
 
 function submitWizard() {
   const amt = document.getElementById("wizAmt").value;
   const note = document.getElementById("wizNote").value;
   const dig = document.getElementById("wizDigital").checked;
-  bannerMsg = SudipBridge.postSimpleEntry(wizardMode, amt, note, dig);
+  setBanner(SudipBridge.postSimpleEntry(wizardMode, amt, note, dig));
   wizardMode = null;
   refresh();
 }
 
-function verifyIntegrity() {
-  bannerMsg = SudipBridge.verifyIntegrity();
+function addVoucherLine() {
+  const acc = state.accounts[0]?.id || "1001";
+  voucherLines.push({ accountId: acc, debit: "0", credit: "0" });
+  renderBody();
+}
+
+function updateVoucherLine(idx, field, val) {
+  voucherLines[idx][field] = val;
+  updateVoucherBalanceIndicator();
+}
+
+function removeVoucherLine(idx) {
+  if (voucherLines.length > 2) {
+    voucherLines.splice(idx, 1);
+    renderBody();
+  }
+}
+
+function updateVoucherBalanceIndicator() {
+  let dr = 0, cr = 0;
+  voucherLines.forEach(l => { dr += parseFloat(l.debit || "0"); cr += parseFloat(l.credit || "0"); });
+  const el = document.getElementById("vBalInd");
+  if (el) {
+    const ok = Math.abs(dr - cr) < 0.001 && dr > 0;
+    el.innerHTML = `Dr: ${dr.toFixed(2)} | Cr: ${cr.toFixed(2)} — <b style="color:${ok ? '#006C4C' : '#B3261E'}">${ok ? 'BALANCED' : 'UNBALANCED'}</b>`;
+  }
+}
+
+function submitCustomVoucher() {
+  const vNo = document.getElementById("vNo").value;
+  const vType = document.getElementById("vType").value;
+  const vSector = document.getElementById("vSector").value;
+  const vDate = document.getElementById("vDate").value;
+  const vNarr = document.getElementById("vNarr").value;
+  const res = JSON.parse(SudipBridge.postCustomVoucher(vNo, vType, vSector, vDate, vNarr, JSON.stringify(voucherLines)));
+  setBanner(res.message, !res.ok);
+  refresh();
+}
+
+function runVatCalc(postToLedger) {
+  const res = JSON.parse(SudipBridge.calculateTaxInvoice(
+    document.getElementById("invNo").value,
+    document.getElementById("invParty").value,
+    document.getElementById("invPan").value,
+    document.getElementById("invDate").value,
+    document.getElementById("invPayMode").value,
+    document.getElementById("invVatRate").value,
+    parseInt(document.getElementById("invQty").value || "1", 10),
+    document.getElementById("invPrice").value,
+    document.getElementById("invCurr").value,
+    document.getElementById("invNrb").value,
+    postToLedger
+  ));
+  if (!res.ok) { setBanner(res.message, true); refresh(); return; }
+  lastCalcResultHtml = `
+    <div class="card" style="background:#F8FAFC;">
+      <div style="font-weight:800;margin-bottom:4px;">VAT & CBMS Result ${res.posted ? '(POSTED TO GL)' : '(PREVIEW)'}</div>
+      <div class="kv"><span>Taxable Amount</span><b>${res.taxable}</b></div>
+      <div class="kv"><span>Gross VAT</span><b>${res.grossVat}</b></div>
+      <div class="kv"><span>10% Digital QR Discount</span><b style="color:var(--green)">-${res.discount}</b></div>
+      <div class="kv"><span>Net VAT Payable</span><b>${res.netVat}</b></div>
+      <div class="kv"><span>Grand Total</span><b>${res.total}</b></div>
+      <label>IRD CBMS E-Billing JSON</label>
+      <pre>${res.cbmsJson}</pre>
+    </div>`;
+  if (postToLedger) setBanner("Posted Tax Invoice " + document.getElementById("invNo").value + " (" + res.total + ") to GL");
+  refresh();
+}
+
+function runPayrollCalc(postToLedger) {
+  const res = JSON.parse(SudipBridge.calculatePayroll(
+    document.getElementById("payNo").value,
+    document.getElementById("payEmp").value,
+    document.getElementById("payDate").value,
+    document.getElementById("payBasic").value,
+    document.getElementById("payAllow").value,
+    document.getElementById("paySsf").checked,
+    document.getElementById("payFemale").checked,
+    document.getElementById("payLife").value,
+    document.getElementById("payHealth").value,
+    document.getElementById("payTuition").value,
+    postToLedger
+  ));
+  if (!res.ok) { setBanner(res.message, true); refresh(); return; }
+  lastCalcResultHtml = `
+    <div class="card" style="background:#F8FAFC;">
+      <div style="font-weight:800;margin-bottom:4px;">FY 2083/84 Payroll & SSF Result ${res.posted ? '(POSTED TO GL)' : '(PREVIEW)'}</div>
+      <div class="kv"><span>Annual Gross</span><b>${res.annualGross}</b></div>
+      <div class="kv"><span>SSF 31% (11% Emp / 20% Er)</span><b>${res.ssfTotal} (${res.ssfEmp} / ${res.ssfEr})</b></div>
+      <div class="kv"><span>Taxable Income</span><b>${res.taxable}</b></div>
+      <div class="kv"><span>Slab 1 (1% SST) | Slab 2 (10%)</span><b>${res.sst1} | ${res.tax10}</b></div>
+      <div class="kv"><span>Slab 3 (20%) | Slab 4 (27%) | Slab 5 (29%)</span><b>${res.tax20} | ${res.tax27} | ${res.tax29}</b></div>
+      <div class="kv"><span>Female 10% Tax Credit</span><b style="color:var(--green)">-${res.femaleCredit}</b></div>
+      <div class="kv"><span>Net Annual Tax</span><b>${res.netAnnualTax}</b></div>
+      <div class="kv"><span>Monthly TDS | Monthly Take-Home</span><b>${res.monthlyTds} | ${res.monthlyTakeHome}</b></div>
+    </div>`;
+  if (postToLedger) setBanner("Posted Payroll " + document.getElementById("payNo").value + " to GL");
+  refresh();
+}
+
+function runDepCalc() {
+  const res = JSON.parse(SudipBridge.calculatePoolDep(
+    document.getElementById("depPool").value,
+    document.getElementById("depOpen").value,
+    document.getElementById("depSp").value,
+    document.getElementById("depMc").value,
+    document.getElementById("depBa").value,
+    document.getElementById("depDisp").value
+  ));
+  if (!res.ok) { setBanner(res.message, true); refresh(); return; }
+  lastCalcResultHtml = `
+    <div class="card" style="background:#F8FAFC;">
+      <div style="font-weight:800;margin-bottom:4px;">Nepal Pool Depreciation Result</div>
+      <div class="kv"><span>Absorbed Additions (3/3, 2/3, 1/3)</span><b>${res.absorbed}</b></div>
+      <div class="kv"><span>Unabsorbed Carried Forward</span><b>${res.unabsorbed}</b></div>
+      <div class="kv"><span>Depreciation Base</span><b>${res.base}</b></div>
+      <div class="kv"><span>Depreciation Expense</span><b style="color:var(--primary)">${res.expense}</b></div>
+      <div class="kv"><span>Closing WDV (Next Year)</span><b>${res.closingCarried}</b></div>
+    </div>`;
+  renderBody();
+}
+
+function runEmiCalc() {
+  const res = JSON.parse(SudipBridge.calculateLoanEmi(
+    document.getElementById("emiPrin").value,
+    document.getElementById("emiRate").value,
+    parseInt(document.getElementById("emiMonths").value || "12", 10)
+  ));
+  if (!res.ok) { setBanner(res.message, true); refresh(); return; }
+  let rowsHtml = res.rows.map(r => `<tr><td>${r.p}</td><td class="num">${r.emi}</td><td class="num">${r.prin}</td><td class="num">${r.int}</td><td class="num">${r.bal}</td></tr>`).join("");
+  lastCalcResultHtml = `
+    <div class="card" style="background:#F8FAFC;">
+      <div style="font-weight:800;margin-bottom:4px;">Reducing-Balance Loan EMI</div>
+      <div class="kv"><span>Monthly EMI</span><b style="color:var(--primary)">${res.emi}</b></div>
+      <div class="kv"><span>Total Interest</span><b>${res.totalInterest}</b></div>
+      <div class="kv"><span>Total Payable</span><b>${res.totalPayable}</b></div>
+      <table><tr><th>Mo</th><th class="num">EMI</th><th class="num">Principal</th><th class="num">Interest</th><th class="num">Balance</th></tr>${rowsHtml}</table>
+    </div>`;
+  renderBody();
+}
+
+function runCustomsCalc(postToLedger) {
+  const res = JSON.parse(SudipBridge.calculateCustoms(
+    document.getElementById("cusDecl").value,
+    document.getElementById("cusSupp").value,
+    document.getElementById("cusDate").value,
+    document.getElementById("cusCif").value,
+    document.getElementById("cusPct").value,
+    document.getElementById("cusExc").value,
+    document.getElementById("cusFr").value,
+    parseInt(document.getElementById("cusUnits").value || "1", 10),
+    postToLedger
+  ));
+  if (!res.ok) { setBanner(res.message, true); refresh(); return; }
+  lastCalcResultHtml = `
+    <div class="card" style="background:#F8FAFC;">
+      <div style="font-weight:800;margin-bottom:4px;">Border Customs Landed Cost ${res.posted ? '(POSTED TO GL)' : ''}</div>
+      <div class="kv"><span>Customs Duty</span><b>${res.customsDuty}</b></div>
+      <div class="kv"><span>Excise Duty</span><b>${res.excise}</b></div>
+      <div class="kv"><span>Total Landed Cost (Excl. VAT)</span><b>${res.landedExclVat}</b></div>
+      <div class="kv"><span>Import VAT 13% (ITC)</span><b>${res.vat13}</b></div>
+      <div class="kv"><span>Exact Per-Unit Cost</span><b style="color:var(--primary)">${res.perUnit}</b></div>
+    </div>`;
+  if (postToLedger) setBanner("Posted Customs Import " + document.getElementById("cusDecl").value + " to GL");
   refresh();
 }
 
@@ -172,7 +337,7 @@ function renderNav() {
   const nav = document.getElementById("bottomNav");
   const tabs = state.isSimple
     ? ["Home", "9 Sectors", "Health"]
-    : ["Vouchers", "Trial Bal & P&L", "9 Sectors", "AI & Audit"];
+    : ["Voucher Entry", "Calculators", "Reports", "9 Sectors", "AI & Export"];
   nav.innerHTML = tabs.map((t, i) =>
     `<button class="nav-item ${currentTab === i ? 'active' : ''}" onclick="currentTab=${i};wizardMode=null;renderNav();renderBody();">${t}</button>`
   ).join("");
@@ -182,28 +347,27 @@ function renderBody() {
   const el = document.getElementById("mainContent");
   let html = "";
   if (bannerMsg) {
-    html += `<div class="banner">${bannerMsg}</div>`;
+    html += `<div class="banner ${bannerErr ? 'err' : ''}">${bannerMsg}</div>`;
   }
 
   if (wizardMode) {
     const isOut = wizardMode === "OUT";
     html += `
       <div class="card">
-        <div style="font-size:17px;font-weight:800;margin-bottom:8px;">${isOut ? state.labels.moneyOut : state.labels.moneyIn}</div>
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px;">${isOut ? state.labels.moneyOut : state.labels.moneyIn}</div>
         <label>Amount (NPR)</label>
         <input id="wizAmt" type="number" value="1500" />
         <label>Description</label>
         <input id="wizNote" type="text" value="${isOut ? 'Shop Supplies' : 'Customer QR Sale'}" />
-        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
           <input id="wizDigital" type="checkbox" checked style="width:auto;" />
           QR / Digital Payment (10% VAT Discount Eligible)
         </label>
-        <div class="row" style="margin-top:14px;">
+        <div class="row" style="margin-top:12px;">
           <button class="btn-action btn-outline" style="flex:1" onclick="wizardMode=null;renderBody()">Cancel</button>
           <button class="btn-action btn-primary" style="flex:1" onclick="submitWizard()">Save & Post</button>
         </div>
-      </div>
-    `;
+      </div>`;
     el.innerHTML = html;
     return;
   }
@@ -215,7 +379,7 @@ function renderBody() {
           <div class="health-msg">${state.healthSentence}</div>
           <div class="row" style="margin-top:10px;">
             <button class="btn-action btn-primary" onclick="loadDemo()">${state.labels.tryDemo}</button>
-            ${state.isDemoLoaded ? `<button class="btn-action btn-outline" onclick="resetDemo()">Reset</button>` : ``}
+            ${state.entriesCount > 0 ? `<button class="btn-action btn-outline" onclick="resetDemo()">Clear</button>` : ``}
           </div>
         </div>
         <div class="grid-2">
@@ -227,50 +391,9 @@ function renderBody() {
           <button class="tile" style="background:var(--teal)" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStock}</div><div class="tile-sub">FIFO / FEFO</div></button>
           <button class="tile" style="background:#3F51B5" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.myStaff}</div><div class="tile-sub">SSF 31% Payroll</div></button>
           <button class="tile" style="background:#2E7D32" onclick="currentTab=2;renderNav();renderBody()"><div>${state.labels.businessHealth}</div><div class="tile-sub">Traffic Light</div></button>
-        </div>
-      `;
-    } else if (currentTab === 1) {
-      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">9 Unified Sector Workspaces</div>`;
-      state.sectors.forEach(s => {
-        html += `<div class="sector-row" onclick="toggleSector('${s.id}')">
-          <span>${s.title}</span>
-          <span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span>
         </div>`;
-      });
-      html += `</div>`;
-    } else {
-      html += `
-        <div class="card">
-          <div style="font-weight:800;margin-bottom:8px;">Business Health (0 Paisa Drift)</div>
-          <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
-          <div class="kv"><span>Liabilities + Equity</span><b>${state.liabEqFormatted}</b></div>
-          <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
-          <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
-          <div class="kv"><span>Balance Sheet Invariant</span><b style="color:var(--green)">${state.isBalanced ? 'GREEN (BALANCED)' : 'CHECK'}</b></div>
-        </div>
-      `;
-    }
-  } else {
-    if (currentTab === 0) {
-      html += `<div class="row"><button class="btn-action btn-primary" onclick="loadDemo()">${state.labels.tryDemo}</button><button class="btn-action btn-outline" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button></div>`;
-      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">General Ledger Vouchers (${state.entriesCount})</div>`;
-      state.recentVouchers.forEach(v => {
-        html += `<div class="kv"><span><b>${v.no}</b> [${v.sector}]<br><small style="color:var(--muted)">${v.bsDate} | ${v.narration}</small></span><b>${v.amount}</b></div>`;
-      });
-      html += `</div>`;
     } else if (currentTab === 1) {
-      html += `
-        <div class="card">
-          <div style="font-weight:800;margin-bottom:8px;">NAS / NFRS Trial Balance & Financials</div>
-          <div class="kv"><span>Total Debits</span><b>${state.totalDrFormatted}</b></div>
-          <div class="kv"><span>Total Credits</span><b>${state.totalCrFormatted}</b></div>
-          <div class="kv"><span>Trial Balance Balanced</span><b style="color:var(--green)">${state.isTbBalanced}</b></div>
-          <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
-          <div class="kv"><span>Assets == Liab + Eq</span><b style="color:var(--green)">${state.isBalanced}</b></div>
-        </div>
-      `;
-    } else if (currentTab === 2) {
-      html += `<div class="card"><div style="font-weight:800;margin-bottom:8px;">9 Unified Sectors</div>`;
+      html += `<div class="card"><div style="font-weight:800;margin-bottom:6px;">9 Unified Sector Workspaces</div>`;
       state.sectors.forEach(s => {
         html += `<div class="sector-row" onclick="toggleSector('${s.id}')"><span>${s.title}</span><span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span></div>`;
       });
@@ -278,18 +401,223 @@ function renderBody() {
     } else {
       html += `
         <div class="card">
-          <div style="font-weight:800;margin-bottom:8px;">Offline Local AI Auditor & BI Star Schema</div>
-          <div class="kv"><span>Benford's Law Chi-Squared</span><b>${state.benfordChiSq}</b></div>
-          <div class="kv"><span>Duplicate Voucher Alerts</span><b>${state.dupCount}</b></div>
-          <div class="kv"><span>30-Day Cash Forecast</span><b>${state.forecast30d}</b></div>
-          <div class="kv"><span>BI Star Schema Fact Rows</span><b>${state.starRows} (0 paisa drift)</b></div>
-          <div style="margin-top:10px;"><button class="btn-action btn-primary" style="width:100%" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button></div>
-        </div>
-      `;
+          <div style="font-weight:800;margin-bottom:6px;">Business Health (0 Paisa Drift)</div>
+          <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
+          <div class="kv"><span>Liabilities + Equity</span><b>${state.liabEqFormatted}</b></div>
+          <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
+          <div class="kv"><span>Net Profit</span><b>${state.profitFormatted}</b></div>
+          <div class="kv"><span>Balance Sheet Invariant</span><b style="color:var(--green)">${state.isBalanced ? 'GREEN (BALANCED)' : 'CHECK'}</b></div>
+        </div>`;
     }
+    el.innerHTML = html;
+    return;
+  }
+
+  // PRO / AUDITOR MODE (Full Accountant Workbench)
+  if (currentTab === 0) {
+    const accOpts = (idSelected) => state.accounts.map(a => `<option value="${a.id}" ${a.id === idSelected ? 'selected' : ''}>${a.code} - ${a.name}</option>`).join("");
+    const secOpts = state.sectors.map(s => `<option value="${s.id}">${s.id}</option>`).join("");
+    const linesHtml = voucherLines.map((l, idx) => `
+      <div style="border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:6px;">
+        <div class="row" style="justify-content:space-between;">
+          <b style="font-size:11px;">Line ${idx + 1}</b>
+          ${voucherLines.length > 2 ? `<button class="btn-pill" onclick="removeVoucherLine(${idx})">Remove</button>` : ''}
+        </div>
+        <select onchange="updateVoucherLine(${idx},'accountId',this.value)">${accOpts(l.accountId)}</select>
+        <div class="grid-2">
+          <div><label>Debit (NPR)</label><input type="number" step="0.01" value="${l.debit}" oninput="updateVoucherLine(${idx},'debit',this.value)" /></div>
+          <div><label>Credit (NPR)</label><input type="number" step="0.01" value="${l.credit}" oninput="updateVoucherLine(${idx},'credit',this.value)" /></div>
+        </div>
+      </div>`).join("");
+
+    html += `
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div style="font-weight:800;font-size:14px;">Double-Entry Voucher Entry</div>
+          <button class="btn-pill" onclick="loadDemo()">Load 9-Sector Sample</button>
+        </div>
+        <div class="grid-2">
+          <div><label>Voucher Type</label><select id="vType"><option>JOURNAL</option><option>SALES</option><option>PURCHASE</option><option>RECEIPT</option><option>PAYMENT</option><option>CONTRA</option><option>CREDIT_NOTE</option><option>DEBIT_NOTE</option></select></div>
+          <div><label>Voucher No</label><input id="vNo" value="JV-${state.entriesCount + 1}" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>BS Date (2000–2100)</label><input id="vDate" value="2083-04-15" /></div>
+          <div><label>Sector</label><select id="vSector">${secOpts}</select></div>
+        </div>
+        <label>Narration</label>
+        <input id="vNarr" value="Accountant journal entry" />
+        ${linesHtml}
+        <div id="vBalInd" style="font-size:12px;margin-top:8px;"></div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-action btn-outline" onclick="addVoucherLine()">+ Add Line</button>
+          <button class="btn-action btn-primary" style="flex:1" onclick="submitCustomVoucher()">Post Balanced Voucher</button>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:6px;">General Ledger Register (${state.entriesCount})</div>
+        ${state.recentVouchers.length === 0 ? '<div style="font-size:12px;color:var(--muted);">No vouchers yet. Post a voucher above or use Calculators.</div>' : ''}
+        ${state.recentVouchers.map(v => `<div class="kv"><span><b>${v.no}</b> [${v.type} • ${v.sector}]<br><small style="color:var(--muted)">${v.bsDate} | ${v.narration}</small></span><b>${v.amount}</b></div>`).join("")}
+      </div>`;
+  } else if (currentTab === 1) {
+    const subNames = ["VAT & Forex", "Payroll SSF 31%", "Pool Dep.", "Loan EMI", "Customs"];
+    html += `<div class="subtabs">${subNames.map((n, i) => `<button class="subtab ${calcSubTab === i ? 'active' : ''}" onclick="calcSubTab=${i};lastCalcResultHtml='';renderBody()">${n}</button>`).join("")}</div>`;
+
+    if (calcSubTab === 0) {
+      html += `<div class="card">
+        <div style="font-weight:800;">Nepal VAT (13%/5%/0%) + 10% QR Discount + NRB Forex</div>
+        <div class="grid-2">
+          <div><label>Invoice No</label><input id="invNo" value="SI-${state.entriesCount + 101}" /></div>
+          <div><label>BS Date</label><input id="invDate" value="2083-04-15" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Party ID</label><input id="invParty" value="CUST-01" /></div>
+          <div><label>Buyer PAN</label><input id="invPan" value="601234567" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Payment Mode</label><select id="invPayMode"><option>QR_DIGITAL</option><option>CASH</option><option>CREDIT</option><option>CARD</option><option>MOBILE_BANKING</option></select></div>
+          <div><label>VAT Rate</label><select id="invVatRate"><option>STANDARD_13</option><option>SPECIAL_5</option><option>ZERO_RATED</option><option>EXEMPT</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Quantity</label><input id="invQty" type="number" value="1" /></div>
+          <div><label>Unit Price</label><input id="invPrice" type="number" step="0.01" value="100000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Currency</label><select id="invCurr"><option>NPR</option><option>USD</option><option>EUR</option><option>INR</option></select></div>
+          <div><label>NRB Rate to NPR</label><input id="invNrb" type="number" step="0.01" value="1.00" /></div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="runVatCalc(false)">Calculate Only</button>
+          <button class="btn-action btn-primary" style="flex:1" onclick="runVatCalc(true)">Calculate & Post</button>
+        </div>
+      </div>`;
+    } else if (calcSubTab === 1) {
+      html += `<div class="card">
+        <div style="font-weight:800;">FY 2083/84 Unified Salary Tax & SSF 31%</div>
+        <div class="grid-2">
+          <div><label>Voucher No</label><input id="payNo" value="PAY-${state.entriesCount + 1}" /></div>
+          <div><label>Employee ID</label><input id="payEmp" value="EMP-01" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>BS Date</label><input id="payDate" value="2083-04-30" /></div>
+          <div><label>Monthly Basic (NPR)</label><input id="payBasic" type="number" value="100000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Monthly Allowances</label><input id="payAllow" type="number" value="50000" /></div>
+          <div><label>Annual Life Ins.</label><input id="payLife" type="number" value="0" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Annual Health Ins.</label><input id="payHealth" type="number" value="0" /></div>
+          <div><label>Child Tuition Fee</label><input id="payTuition" type="number" value="0" /></div>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <label style="display:flex;align-items:center;gap:6px;flex:1;"><input id="paySsf" type="checkbox" checked style="width:auto;" />SSF Enrolled (31%)</label>
+          <label style="display:flex;align-items:center;gap:6px;flex:1;"><input id="payFemale" type="checkbox" style="width:auto;" />Female 10% Credit</label>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="runPayrollCalc(false)">Calculate Only</button>
+          <button class="btn-action btn-primary" style="flex:1" onclick="runPayrollCalc(true)">Calculate & Post</button>
+        </div>
+      </div>`;
+    } else if (calcSubTab === 2) {
+      html += `<div class="card">
+        <div style="font-weight:800;">Nepal Income Tax Act Pool A–E Depreciation</div>
+        <div class="grid-2">
+          <div><label>Tax Pool</label><select id="depPool"><option value="POOL_A">Pool A (5% Building)</option><option value="POOL_B" selected>Pool B (25% Office/IT)</option><option value="POOL_C">Pool C (20% Vehicles)</option><option value="POOL_D">Pool D (15% Machinery)</option><option value="POOL_E">Pool E (SLM Intangibles)</option></select></div>
+          <div><label>Opening WDV (NPR)</label><input id="depOpen" type="number" value="400000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Shrawan–Poush (3/3)</label><input id="depSp" type="number" value="120000" /></div>
+          <div><label>Magh–Chaitra (2/3)</label><input id="depMc" type="number" value="90000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Baisakh–Ashadh (1/3)</label><input id="depBa" type="number" value="60000" /></div>
+          <div><label>Disposal Proceeds</label><input id="depDisp" type="number" value="20000" /></div>
+        </div>
+        <button class="btn-action btn-primary" style="width:100%;margin-top:10px;" onclick="runDepCalc()">Calculate Pool Depreciation</button>
+      </div>`;
+    } else if (calcSubTab === 3) {
+      html += `<div class="card">
+        <div style="font-weight:800;">Reducing-Balance Loan EMI & Schedule</div>
+        <label>Loan Principal (NPR)</label><input id="emiPrin" type="number" value="1000000" />
+        <div class="grid-2">
+          <div><label>Annual Interest Rate (%)</label><input id="emiRate" type="number" step="0.01" value="12" /></div>
+          <div><label>Tenure (Months)</label><input id="emiMonths" type="number" value="12" /></div>
+        </div>
+        <button class="btn-action btn-primary" style="width:100%;margin-top:10px;" onclick="runEmiCalc()">Compute EMI & Schedule</button>
+      </div>`;
+    } else {
+      html += `<div class="card">
+        <div style="font-weight:800;">Border Customs Landed Cost Calculator</div>
+        <div class="grid-2">
+          <div><label>Declaration No</label><input id="cusDecl" value="CUS-${state.entriesCount + 1}" /></div>
+          <div><label>BS Date</label><input id="cusDate" value="2083-04-15" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Supplier ID</label><input id="cusSupp" value="SUP-CN-01" /></div>
+          <div><label>CIF Value (NPR)</label><input id="cusCif" type="number" value="500000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Customs Duty (%)</label><input id="cusPct" type="number" step="0.1" value="15" /></div>
+          <div><label>Excise Duty (%)</label><input id="cusExc" type="number" step="0.1" value="5" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label>Freight & Ins. (NPR)</label><input id="cusFr" type="number" value="35000" /></div>
+          <div><label>Units Imported</label><input id="cusUnits" type="number" value="100" /></div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="runCustomsCalc(false)">Calculate Only</button>
+          <button class="btn-action btn-primary" style="flex:1" onclick="runCustomsCalc(true)">Calculate & Post</button>
+        </div>
+      </div>`;
+    }
+    html += lastCalcResultHtml;
+  } else if (currentTab === 2) {
+    const tbRowsHtml = state.tbRows.map(r => `<tr><td>${r.code} ${r.name}</td><td class="num">${r.dr}</td><td class="num">${r.cr}</td></tr>`).join("");
+    html += `
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:4px;">NAS / NFRS Trial Balance</div>
+        <table>
+          <tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+          ${tbRowsHtml || '<tr><td colspan="3" style="color:var(--muted);">No ledger entries posted yet.</td></tr>'}
+          <tr style="font-weight:800;"><td>TOTAL</td><td class="num">${state.totalDrFormatted}</td><td class="num">${state.totalCrFormatted}</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:4px;">P&L & Balance Sheet Summary</div>
+        <div class="kv"><span>Total Income</span><b>${state.incomeFormatted}</b></div>
+        <div class="kv"><span>Total Expense</span><b>${state.expenseFormatted}</b></div>
+        <div class="kv"><span>Net Profit</span><b style="color:var(--primary)">${state.profitFormatted}</b></div>
+        <div class="kv"><span>Total Assets</span><b>${state.assetsFormatted}</b></div>
+        <div class="kv"><span>Liabilities + Equity (incl. Profit)</span><b>${state.liabEqFormatted}</b></div>
+        <div class="kv"><span>Double-Entry & BS Invariant</span><b style="color:var(--green)">${state.isTbBalanced && state.isBalanced ? '0 PAISA DRIFT (BALANCED)' : 'CHECK'}</b></div>
+      </div>`;
+  } else if (currentTab === 3) {
+    html += `<div class="card"><div style="font-weight:800;margin-bottom:6px;">9 Unified Sectors</div>`;
+    state.sectors.forEach(s => {
+      html += `<div class="sector-row" onclick="toggleSector('${s.id}')"><span>${s.title}</span><span class="badge ${s.enabled ? '' : 'off'}">${s.enabled ? 'ACTIVE' : 'OFF'}</span></div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:6px;">Offline Local AI Auditor & BI Star Schema</div>
+        <div class="kv"><span>Benford's Law Chi-Squared</span><b>${state.benfordChiSq}</b></div>
+        <div class="kv"><span>Duplicate Voucher Alerts</span><b>${state.dupCount}</b></div>
+        <div class="kv"><span>30 / 60 / 90-Day Cash Forecast</span><b>${state.forecast30d}</b></div>
+        <div class="kv"><span>BI Star Schema Fact Rows</span><b>${state.starRows} (0 paisa drift)</b></div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn-action btn-primary" style="flex:1" onclick="verifyIntegrity()">${state.labels.verifyIntegrity}</button>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportCsvPreview();renderBody()">Export GL CSV</button>
+          <button class="btn-action btn-outline" style="flex:1" onclick="exportPreviewText=SudipBridge.exportTallyPreview();renderBody()">Export Tally XML</button>
+        </div>
+        ${exportPreviewText ? `<pre>${exportPreviewText.replace(/</g, '&lt;')}</pre>` : ''}
+      </div>`;
   }
 
   el.innerHTML = html;
+  if (!state.isSimple && currentTab === 0) updateVoucherBalanceIndicator();
 }
 
 refresh();

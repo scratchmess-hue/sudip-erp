@@ -64,4 +64,67 @@ class SudipConsolidationAndUiTest {
         assertFalse(store.isDemoLoaded)
         assertTrue(store.ledger.allEntries().isEmpty())
     }
+
+    @Test
+    fun accountantInputsAndFullCalculationsPostToLedger() {
+        val store = SudipStore()
+        val entry = store.postDoubleEntryVoucher(
+            voucherNo = "JV-CA-1",
+            voucherType = np.com.sudip.core.math.VoucherType.JOURNAL,
+            sectorId = "accounting-erp",
+            bsDate = "2083-04-15",
+            narration = "Opening Capital",
+            lines = listOf(
+                np.com.sudip.core.math.JournalLine("1002", debit = Money.npr(500_000)),
+                np.com.sudip.core.math.JournalLine("3001", credit = Money.npr(500_000)),
+            ),
+        )
+        assertEquals("2026-07-31", entry.adDate)
+
+        val (vatRes, _) = store.previewOrPostTaxInvoice(
+            invoiceNo = "SI-CA-1",
+            partyId = "P-1",
+            partyPan = "601234567",
+            bsDate = "2083-04-16",
+            paymentMode = np.com.sudip.sector.accounting.PaymentMode.QR_DIGITAL,
+            vatRate = np.com.sudip.core.math.VatRate.STANDARD_13,
+            quantity = 1,
+            unitPriceMajor = "100000",
+            currency = "NPR",
+            nrbRateStr = "1.00",
+            postToLedger = true,
+        )
+        assertEquals(Money.npr(111_700), vatRes.totalInvoiceAmount)
+
+        val payRes = store.previewOrPostPayroll(
+            voucherNo = "PAY-CA-1",
+            employeeId = "EMP-1",
+            bsDate = "2083-04-30",
+            monthlyBasicMajor = "100000",
+            monthlyAllowanceMajor = "50000",
+            isSsfEnrolled = true,
+            isFemaleCredit = false,
+            annualLifeInsuranceMajor = "0",
+            annualHealthInsuranceMajor = "0",
+            annualChildTuitionMajor = "0",
+            postToLedger = true,
+        )
+        assertEquals(Money.npr(83_600), payRes.netAnnualTax)
+
+        val depRes = store.calculatePoolDepreciation(
+            pool = np.com.sudip.core.math.NepalTaxDepreciationPool.POOL_B,
+            openingWdvMajor = "400000",
+            addShrawanPoushMajor = "120000",
+            addMaghChaitraMajor = "90000",
+            addBaisakhAshadhMajor = "60000",
+            disposalProceedsMajor = "20000",
+        )
+        assertEquals(Money.npr(145_000), depRes.depreciationExpense)
+
+        val emi = store.calculateEmi("1000000", "12", 12)
+        assertEquals(Money.parse("88848.79"), emi.monthlyEmi)
+
+        assertTrue(store.trialBalance().isBalanced)
+        assertTrue(store.balanceSheet().isBalanced)
+    }
 }

@@ -7,20 +7,34 @@ import np.com.sudip.core.ai.LocalAiAuditor
 import np.com.sudip.core.ai.ScheduledCashItem
 import np.com.sudip.core.export.EnterpriseStarSchemaBundle
 import np.com.sudip.core.export.ExportAndBiEngine
+import np.com.sudip.core.i18n.BikramSambatCalendar
+import np.com.sudip.core.i18n.BsDate
 import np.com.sudip.core.i18n.LocalizationRegistry
 import np.com.sudip.core.i18n.NumberFormatter
 import np.com.sudip.core.i18n.NumberGroupingStyle
 import np.com.sudip.core.math.BalanceSheetReport
+import np.com.sudip.core.math.CustomsLandedCostResult
+import np.com.sudip.core.math.DepreciationAndFinancingEngine
+import np.com.sudip.core.math.EmiScheduleResult
+import np.com.sudip.core.math.EvmMetrics
 import np.com.sudip.core.math.FixedDecimal
 import np.com.sudip.core.math.GeneralLedger
 import np.com.sudip.core.math.JournalEntry
 import np.com.sudip.core.math.JournalLine
 import np.com.sudip.core.math.Money
+import np.com.sudip.core.math.NepalAdditionTranche
 import np.com.sudip.core.math.NepalPayrollInput
+import np.com.sudip.core.math.NepalPayrollTaxResult
+import np.com.sudip.core.math.NepalPoolAddition
+import np.com.sudip.core.math.NepalPoolDepreciationResult
+import np.com.sudip.core.math.NepalTaxDepreciationPool
 import np.com.sudip.core.math.ProfitAndLossReport
+import np.com.sudip.core.math.TaxAndSectorMathEngine
 import np.com.sudip.core.math.TrialBalanceReport
+import np.com.sudip.core.math.VatCalculationResult
 import np.com.sudip.core.math.VatRate
 import np.com.sudip.core.math.VoucherType
+import np.com.sudip.sector.accounting.IrdCbmsPayload
 import np.com.sudip.sector.accounting.AccountingErpModule
 import np.com.sudip.sector.accounting.PaymentMode
 import np.com.sudip.sector.accounting.StandardNepalChartOfAccounts
@@ -316,6 +330,211 @@ class SudipStore {
         ledger = newLedger()
         isDemoLoaded = false
     }
+
+    private fun bsToAdIso(bsDateStr: String): String {
+        val parts = bsDateStr.trim().split("-")
+        require(parts.size == 3) { "BS Date must be YYYY-MM-DD (e.g. 2083-04-15)" }
+        val bs = BsDate(parts[0].toInt(), parts[1].toInt(), parts[2].toInt())
+        return BikramSambatCalendar.bsToAd(bs).toString()
+    }
+
+    fun postDoubleEntryVoucher(
+        voucherNo: String,
+        voucherType: VoucherType,
+        sectorId: String,
+        bsDate: String,
+        narration: String,
+        lines: List<JournalLine>,
+    ): JournalEntry {
+        val adDate = bsToAdIso(bsDate)
+        val entry = JournalEntry(
+            id = "GL-${voucherNo.trim()}-${ledger.allEntries().size + 1}",
+            voucherNumber = voucherNo.trim(),
+            voucherType = voucherType,
+            sectorId = sectorId,
+            bsDate = bsDate.trim(),
+            adDate = adDate,
+            narration = narration.trim(),
+            lines = lines,
+        )
+        ledger.post(entry)
+        return entry
+    }
+
+    fun previewOrPostTaxInvoice(
+        invoiceNo: String,
+        partyId: String,
+        partyPan: String?,
+        bsDate: String,
+        paymentMode: PaymentMode,
+        vatRate: VatRate,
+        quantity: Long,
+        unitPriceMajor: String,
+        currency: String,
+        nrbRateStr: String,
+        postToLedger: Boolean,
+    ): Pair<VatCalculationResult, IrdCbmsPayload> {
+        val adDate = bsToAdIso(bsDate)
+        val unitPrice = Money.parse(unitPriceMajor, currency)
+        val nrbRate = FixedDecimal.parse(nrbRateStr)
+        val invoice = TaxInvoice(
+            invoiceNo = invoiceNo.trim(),
+            partyId = partyId.trim(),
+            partyPan = partyPan?.trim()?.ifEmpty { null },
+            bsDate = bsDate.trim(),
+            adDate = adDate,
+            paymentMode = paymentMode,
+            lines = listOf(TaxInvoiceLine("ITEM-CUSTOM", "Billed Item/Service", quantity, unitPrice, vatRate)),
+            currency = currency,
+            nrbExchangeRateToNpr = nrbRate,
+        )
+        val (entry, cbms) = accounting.postTaxInvoice(invoice)
+        if (postToLedger) {
+            ledger.post(entry)
+        }
+        val subForeign = unitPrice * quantity
+        val subNprPaisa = if (currency == "NPR") subForeign.paisa else subForeign.timesDecimal(nrbRate).paisa
+        val vatCalc = TaxAndSectorMathEngine.calculateVat(Money(subNprPaisa, "NPR"), vatRate, invoice.isDigitalPayment)
+        return vatCalc to cbms
+    }
+
+    fun previewOrPostPayroll(
+        voucherNo: String,
+        employeeId: String,
+        bsDate: String,
+        monthlyBasicMajor: String,
+        monthlyAllowanceMajor: String,
+        isSsfEnrolled: Boolean,
+        isFemaleCredit: Boolean,
+        annualLifeInsuranceMajor: String,
+        annualHealthInsuranceMajor: String,
+        annualChildTuitionMajor: String,
+        postToLedger: Boolean,
+    ): NepalPayrollTaxResult {
+        val adDate = bsToAdIso(bsDate)
+        val input = NepalPayrollInput(
+            monthlyBasicSalary = Money.parse(monthlyBasicMajor, "NPR"),
+            monthlyAllowances = Money.parse(monthlyAllowanceMajor, "NPR"),
+            isSsfEnrolled = isSsfEnrolled,
+            isFemaleRemunerationCreditEligible = isFemaleCredit,
+            annualLifeInsurancePremium = Money.parse(annualLifeInsuranceMajor.ifBlank { "0" }, "NPR"),
+            annualHealthInsurancePremium = Money.parse(annualHealthInsuranceMajor.ifBlank { "0" }, "NPR"),
+            annualChildrenTuitionFee = Money.parse(annualChildTuitionMajor.ifBlank { "0" }, "NPR"),
+        )
+        val (res, entry) = accounting.postMonthlyPayroll(voucherNo.trim(), employeeId.trim(), bsDate.trim(), adDate, input)
+        if (postToLedger) {
+            ledger.post(entry)
+        }
+        return res
+    }
+
+    fun calculatePoolDepreciation(
+        pool: NepalTaxDepreciationPool,
+        openingWdvMajor: String,
+        addShrawanPoushMajor: String,
+        addMaghChaitraMajor: String,
+        addBaisakhAshadhMajor: String,
+        disposalProceedsMajor: String,
+    ): NepalPoolDepreciationResult {
+        val additions = mutableListOf<NepalPoolAddition>()
+        Money.parse(addShrawanPoushMajor.ifBlank { "0" }).takeIf { it.isPositive() }?.let {
+            additions += NepalPoolAddition(it, NepalAdditionTranche.SHRAWAN_TO_POUSH)
+        }
+        Money.parse(addMaghChaitraMajor.ifBlank { "0" }).takeIf { it.isPositive() }?.let {
+            additions += NepalPoolAddition(it, NepalAdditionTranche.MAGH_TO_CHAITRA)
+        }
+        Money.parse(addBaisakhAshadhMajor.ifBlank { "0" }).takeIf { it.isPositive() }?.let {
+            additions += NepalPoolAddition(it, NepalAdditionTranche.BAISAKH_TO_ASHADH)
+        }
+        return DepreciationAndFinancingEngine.nepalPoolDepreciation(
+            pool = pool,
+            openingWdv = Money.parse(openingWdvMajor.ifBlank { "0" }),
+            additions = additions,
+            disposalProceeds = Money.parse(disposalProceedsMajor.ifBlank { "0" }),
+        )
+    }
+
+    fun calculateEmi(principalMajor: String, annualRatePctStr: String, tenureMonths: Int): EmiScheduleResult =
+        DepreciationAndFinancingEngine.reducingBalanceEmiSchedule(
+            principal = Money.parse(principalMajor),
+            annualRatePercent = FixedDecimal.parse(annualRatePctStr),
+            tenureMonths = tenureMonths,
+        )
+
+    fun postConstructionIpcAndEvm(
+        ipcNo: String,
+        projectId: String,
+        clientId: String,
+        bsDate: String,
+        lengthM: String,
+        breadthM: String,
+        heightM: String,
+        boqRateMajor: String,
+        mobilizationRecoveryMajor: String,
+        pvMajor: String,
+        evMajor: String,
+        acMajor: String,
+        bacMajor: String,
+        postToLedger: Boolean,
+    ): Pair<np.com.sudip.sector.construction.InterimPaymentCertificate, EvmMetrics> {
+        val adDate = bsToAdIso(bsDate)
+        val mb = MeasurementBookEntry(
+            itemCode = "BOQ-CUSTOM",
+            description = "Measured Work",
+            count = FixedDecimal.ONE,
+            lengthM = FixedDecimal.parse(lengthM),
+            breadthM = FixedDecimal.parse(breadthM),
+            heightM = FixedDecimal.parse(heightM),
+            boqUnitRate = Money.parse(boqRateMajor),
+        )
+        val (ipc, entry) = construction.generateIpc(
+            ipcNo = ipcNo.trim(),
+            projectId = projectId.trim(),
+            clientId = clientId.trim(),
+            bsDate = bsDate.trim(),
+            adDate = adDate,
+            measurements = listOf(mb),
+            mobilizationRecovery = Money.parse(mobilizationRecoveryMajor.ifBlank { "0" }),
+        )
+        if (postToLedger) ledger.post(entry)
+        val evm = construction.computeEvm(
+            pv = Money.parse(pvMajor.ifBlank { "0" }),
+            ev = Money.parse(evMajor.ifBlank { "0" }),
+            ac = Money.parse(acMajor.ifBlank { "0" }),
+            bac = Money.parse(bacMajor.ifBlank { "0" }),
+        )
+        return ipc to evm
+    }
+
+    fun calculateCustomsLandedCost(
+        declarationNo: String,
+        supplierId: String,
+        bsDate: String,
+        cifMajor: String,
+        customsPct: String,
+        excisePct: String,
+        freightMajor: String,
+        units: Long,
+        postToLedger: Boolean,
+    ): CustomsLandedCostResult {
+        val adDate = bsToAdIso(bsDate)
+        val (res, entry) = logistics.postCustomsImport(
+            declarationNo = declarationNo.trim(),
+            supplierId = supplierId.trim(),
+            bsDate = bsDate.trim(),
+            adDate = adDate,
+            cifValue = Money.parse(cifMajor),
+            customsRatePct = FixedDecimal.parse(customsPct),
+            exciseRatePct = FixedDecimal.parse(excisePct),
+            freightAndInsurance = Money.parse(freightMajor.ifBlank { "0" }),
+            quantityUnits = units,
+        )
+        if (postToLedger) ledger.post(entry)
+        return res
+    }
+
+    fun exportCsvReport(): String = ExportAndBiEngine.exportCsv(starSchema())
+    fun exportTallyXmlReport(): String = ExportAndBiEngine.exportTallyXml(ledger.allEntries())
 
     fun trialBalance(): TrialBalanceReport = ledger.trialBalance()
     fun profitAndLoss(): ProfitAndLossReport = ledger.profitAndLoss()

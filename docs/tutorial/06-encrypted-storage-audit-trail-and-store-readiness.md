@@ -9,5 +9,5 @@
 ## Cryptographic Hash-Chained Audit Log
 `AuditTrailService` chains every state mutation with `entry_hash = SHA-256(seq_no|timestamp_utc|bs_date|user_id|role|sector_id|entity_type|entity_id|action|payload_json|prev_hash)`. Even a 1-byte database modification is immediately flagged by `verifyIntegrity()`.
 
-## Live Android Integrity & Offline AI Audit Verification
-![Offline AI & SHA-256 Audit](images/05_ai_audit_and_bi.png)
+## Live Android Integrity, Offline AI Audit & CSV Export
+![Offline AI & SHA-256 Audit](images/07_ai_audit_and_export.png)
